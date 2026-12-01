@@ -234,7 +234,6 @@ export function getExperience(locale: Locale) {
   return {
     experience: [
       { ...experience[0], date: "Mars 2025 - aujourd’hui", title: "Freelance sur Upwork", company: "Développement full-stack et intégrations IA", description: "Conception et livraison de produits web, mobiles, de bureau et en ligne de commande pour des clients du monde entier.", stats: [{ value: "19", label: "Missions terminées" }, { value: "100 %", label: "Réussite" }, { value: "5,0★", label: "Note client" }] },
-      { ...experience[1], date: "Août 2025 - sept. 2025", title: "Stage bancaire", description: "Participation aux processus bancaires numériques et découverte pratique des technologies financières et des systèmes bancaires modernes." },
     ],
     education: [
       { ...education[0], date: "Sept. 2024 - aujourd’hui", degree: "Licence en informatique", description: "Formation en systèmes d’exploitation, paradigmes de programmation, algorithmes et génie logiciel." },

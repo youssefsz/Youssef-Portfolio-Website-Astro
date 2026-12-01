@@ -36,12 +36,6 @@ export const experience: ExperienceItem[] = [
       { value: "100%", label: "Job Success" },
       { value: "5.0★", label: "Client Rating" }
     ]
-  },
-  {
-    date: "Aug 2025 - Sep 2025",
-    title: "Banking Internship",
-    company: "STB BANK (Société Tunisienne de Banque)",
-    description: "Worked on digital banking processes and gained practical experience in financial technology and modern banking systems."
   }
 ];
 
