@@ -383,26 +383,28 @@ html {
     --arrow-hover: -45deg;
   }
 
-  .btn-primary:hover::before,
-  .btn-secondary:hover::before {
-    clip-path: circle(145% at var(--puck-center));
-    transition-duration: 0.4s;
-    transition-timing-function: var(--ease-in-out);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover::before,
+    .btn-secondary:hover::before {
+      clip-path: circle(145% at var(--puck-center));
+      transition-duration: 0.4s;
+      transition-timing-function: var(--ease-in-out);
+    }
 
-  .btn-primary:hover .btn-puck svg,
-  .btn-secondary:hover .btn-puck svg {
-    transform: rotate(var(--arrow-hover, 0deg));
-    transition-duration: 0.45s;
-  }
+    .btn-primary:hover .btn-puck svg,
+    .btn-secondary:hover .btn-puck svg {
+      transform: rotate(var(--arrow-hover, 0deg));
+      transition-duration: 0.45s;
+    }
 
-  .btn-primary:hover .btn-label,
-  .btn-secondary:hover .btn-label,
-  .btn-primary:hover .btn-meta,
-  .btn-secondary:hover .btn-meta {
-    color: var(--label-hover);
-    transition-duration: 0.18s;
-    transition-delay: 0.06s;
+    .btn-primary:hover .btn-label,
+    .btn-secondary:hover .btn-label,
+    .btn-primary:hover .btn-meta,
+    .btn-secondary:hover .btn-meta {
+      color: var(--label-hover);
+      transition-duration: 0.18s;
+      transition-delay: 0.06s;
+    }
   }
 
 
@@ -593,17 +595,19 @@ html {
     --arrow-hover: 0deg;
   }
 
-  .project-card:hover .project-card-puck {
-    background-color: var(--foreground);
-    background-image: none;
-    color: var(--card);
-    transform: scale(1.08);
-    transition-duration: 0.3s, 0.3s, 0.4s;
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover .project-card-puck {
+      background-color: var(--foreground);
+      background-image: none;
+      color: var(--card);
+      transform: scale(1.08);
+      transition-duration: 0.3s, 0.3s, 0.4s;
+    }
 
-  .project-card:hover .project-card-puck svg {
-    transform: rotate(var(--arrow-hover, 0deg));
-    transition-duration: 0.4s;
+    .project-card:hover .project-card-puck svg {
+      transform: rotate(var(--arrow-hover, 0deg));
+      transition-duration: 0.4s;
+    }
   }
 
   /* Text link with an underline that grows on hover */
