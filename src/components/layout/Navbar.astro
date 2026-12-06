@@ -16,7 +16,7 @@ const pathKey = onHome ? "homePath" : "projectsPath";
     <div class="site-nav__bar" transition:name="site-nav">
         <a
             href={t.homePath}
-            class="site-nav__logo group inline-flex shrink-0 justify-self-start"
+            class="site-nav__logo inline-flex shrink-0 justify-self-start"
             aria-label={`YD — ${home}`}
         >
             <Logo />
@@ -176,6 +176,23 @@ const pathKey = onHome ? "homePath" : "projectsPath";
     .site-nav__logo :global(svg) {
         width: 3rem;
         height: 3rem;
+        pointer-events: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .site-nav__logo:not(:focus-visible) :global(.stamp) {
+            transition: transform 220ms var(--ease-out);
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .site-nav__logo:hover :global(.stamp) {
+            transform: translateY(0);
+        }
+    }
+
+    .site-nav__logo:focus-visible :global(.stamp) {
+        transform: translateY(0);
     }
 
     /* Segmented tabs: two equal columns, the white indicator slides between them */
