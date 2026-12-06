@@ -93,11 +93,11 @@ Confirm the English and French pages visually at desktop and narrow mobile width
 
 ## Deployment
 
-Production uses the blue-green services in `docker-compose.yml`. On the VPS, the repository lives in `~/landing-page` and `deploy.sh` builds the inactive service, waits for its health check, then stops the previous service.
+The redesign uses its own blue-green services in `docker-compose.yml`. Deploy it from `~/new-design-landing-page` on the VPS. The original `youssef.tn` site runs from `~/landing-page`. The deployment script builds the inactive redesign service, waits for its health check, then stops the previous redesign service.
 
 ```bash
 ssh myvps
-cd ~/landing-page
+cd ~/new-design-landing-page
 git pull --ff-only
 ./deploy.sh
 ```

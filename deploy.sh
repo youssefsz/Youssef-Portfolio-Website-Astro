@@ -5,24 +5,16 @@
 
 set -e
 
-# Project name prefix for containers (matches container_name in docker-compose)
-# We use "landing-page" because the container names are "landing-page-blue" and "landing-page-green"
-PROJECT="landing-page"
+# The Compose service and container names share this prefix.
+PROJECT="new-design-landing-page"
 
 # 1. Determine which container is currently running
-# We check if the 'blue' container is currently running.
-IS_BLUE_RUNNING=$(docker ps --format '{{.Names}}' | grep -w "${PROJECT}-blue" || true)
-
-if [ -n "$IS_BLUE_RUNNING" ]; then
-  TARGET="landing-green"
-  CURRENT="landing-blue"
-  TARGET_CONTAINER="${PROJECT}-green"
-  CURRENT_CONTAINER="${PROJECT}-blue"
+if docker ps --format '{{.Names}}' | grep -Fxq "${PROJECT}-blue"; then
+  TARGET="${PROJECT}-green"
+  CURRENT="${PROJECT}-blue"
 else
-  TARGET="landing-blue"
-  CURRENT="landing-green"
-  TARGET_CONTAINER="${PROJECT}-blue"
-  CURRENT_CONTAINER="${PROJECT}-green"
+  TARGET="${PROJECT}-blue"
+  CURRENT="${PROJECT}-green"
 fi
 
 echo "🚀 Starting Zero Downtime Deployment for $PROJECT..."
@@ -32,7 +24,7 @@ echo "🎯 Deploying to: $TARGET"
 # 2. Build and start the target container
 # We explicitly build to ensure we have the latest code
 echo "📦 Building and starting $TARGET..."
-docker compose up -d --build --force-recreate $TARGET
+docker compose up -d --build --force-recreate "$TARGET"
 
 # 3. Wait for the health check to pass
 echo "🏥 Waiting for health check to pass..."
@@ -41,7 +33,7 @@ MAX_ATTEMPTS=60 # 60 * 2s = 2 minutes max wait
 
 while [ $ATTEMPTS -lt $MAX_ATTEMPTS ]; do
   # Get container health status
-  HEALTH=$(docker inspect --format='{{.State.Health.Status}}' $TARGET_CONTAINER 2>/dev/null || echo "starting")
+  HEALTH=$(docker inspect --format='{{.State.Health.Status}}' "$TARGET" 2>/dev/null || echo "starting")
   
   if [ "$HEALTH" == "healthy" ]; then
     echo "✅ Success! $TARGET is healthy and receiving traffic."
@@ -51,9 +43,9 @@ while [ $ATTEMPTS -lt $MAX_ATTEMPTS ]; do
   if [ "$HEALTH" == "unhealthy" ]; then
     echo "❌ Deployment Failed: $TARGET is unhealthy."
     echo "Logs:"
-    docker logs --tail 20 $TARGET_CONTAINER
+    docker logs --tail 20 "$TARGET"
     echo "Stopping unhealthy container..."
-    docker compose stop $TARGET
+    docker compose stop "$TARGET"
     exit 1
   fi
   
@@ -65,20 +57,16 @@ done
 if [ $ATTEMPTS -eq $MAX_ATTEMPTS ]; then
   echo "❌ Timeout waiting for health check."
   echo "Logs:"
-  docker logs --tail 30 $TARGET_CONTAINER
+  docker logs --tail 30 "$TARGET"
   echo "Stopping $TARGET..."
-  docker compose stop $TARGET
+  docker compose stop "$TARGET"
   exit 1
 fi
 
 # 4. Stop the old container
-# Only stop if it went from blue->green or green->blue (if current exists)
-if [ -n "$IS_BLUE_RUNNING" ] || [ "$CURRENT" == "landing-green" ]; then
-  # Verify previously running container still exists before stopping
-  if [ -n "$(docker ps -q -f name=$CURRENT_CONTAINER)" ]; then
-    echo "🛑 Stopping old instance ($CURRENT)..."
-    docker compose stop $CURRENT
-  fi
+if docker ps --format '{{.Names}}' | grep -Fxq "$CURRENT"; then
+  echo "🛑 Stopping old instance ($CURRENT)..."
+  docker compose stop "$CURRENT"
 fi
 
 echo "✨ Deployment Complete Successfully!"
