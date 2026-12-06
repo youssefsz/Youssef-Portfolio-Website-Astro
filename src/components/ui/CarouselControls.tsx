@@ -43,7 +43,7 @@ export const CarouselControls: React.FC<CarouselControlsProps> = ({
         type="button"
         onClick={onPrevious}
         disabled={activeIndex === 0}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+        className="btn-icon h-11 w-11"
         aria-label={previousLabel}
         aria-controls={controlsId}
       >
@@ -65,13 +65,13 @@ export const CarouselControls: React.FC<CarouselControlsProps> = ({
 
       <div className="flex min-w-0 items-center gap-3 px-1">
         <span
-          className="shrink-0 text-[0.65rem] font-medium tabular-nums tracking-[0.14em] text-white/60"
+          className="shrink-0 text-[0.8125rem] font-medium tabular-nums text-muted-foreground"
           aria-live="polite"
         >
           {String(current).padStart(2, "0")} / {String(total).padStart(2, "0")}
         </span>
         <div
-          className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-white/10"
+          className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-secondary-hover"
           role="progressbar"
           aria-label={ariaLabel}
           aria-valuemin={1}
@@ -90,7 +90,7 @@ export const CarouselControls: React.FC<CarouselControlsProps> = ({
         type="button"
         onClick={onNext}
         disabled={activeIndex === total - 1}
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+        className="btn-icon h-11 w-11"
         aria-label={nextLabel}
         aria-controls={controlsId}
       >

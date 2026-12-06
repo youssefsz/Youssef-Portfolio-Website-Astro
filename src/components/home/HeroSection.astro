@@ -3,6 +3,7 @@
 import { Image } from "astro:assets";
 import profileImage from "../../assets/profile/ysf.jpg";
 import ResumeButton from "../ResumeButton.astro";
+import ArrowPuck from "../ui/ArrowPuck.astro";
 import TopRatedPlus from "../TopRatedPlus.astro";
 import { profileLinks } from "../../data/profile";
 import type { Locale } from "../../i18n/content";
@@ -14,12 +15,9 @@ const t = siteContent[locale];
 ---
 
 <section
-    class="relative lg:min-h-screen flex items-center pt-32 pb-20 lg:py-20 overflow-hidden"
+    class="hero relative flex items-center pt-32 pb-12 overflow-hidden"
     id="home"
 >
-    <!-- Grid Background -->
-    <div class="absolute inset-0 grid-bg opacity-50"></div>
-
     <div class="container-main relative z-10">
         <div
             class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
@@ -30,18 +28,13 @@ const t = siteContent[locale];
             >
                 <!-- Main Headline -->
                 <h1
-                    class="display-xl mb-6 flex flex-col items-center lg:items-start whitespace-nowrap lg:[font-size:min(10rem,12vw)]"
+                    class="hero-name display-xl title-hover mb-6 flex flex-col items-center lg:items-start whitespace-nowrap"
                 >
                     <span class="block">Youssef</span>{" "}
-                    <span class="inline-block relative">
-                        <span class="text-outline-hover">
-                            <span class="outline-text">Dhibi</span>
-                            <span class="filled-text" aria-hidden="true" data-text="Dhibi"></span>
-                        </span>
-                    </span>
+                    <span class="title-accent">Dhibi</span>
                 </h1>
 
-                <div class="text-xl md:text-2xl text-muted max-w-xl mb-12 leading-relaxed mx-auto lg:mx-0 text-center lg:text-left">
+                <div class="hero-intro text-xl md:text-2xl text-muted max-w-xl mb-12 leading-relaxed mx-auto lg:mx-0 text-center lg:text-left">
                     <p class="text-pretty">{t.heroIntro}</p>
                     <p class="mt-4">
                         <TopRatedPlus />
@@ -83,100 +76,53 @@ const t = siteContent[locale];
                             class="btn-primary"
                             id="hero-cta-primary"
                         >
-                            <span>{t.viewWork}</span>
-                            <svg
-                                class="w-4 h-4"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="square"
-                                    stroke-linejoin="miter"
-                                    stroke-width="2"
-                                    d="M19 9l-7 7-7-7"></path>
-                            </svg>
+                            <span class="btn-label">{t.viewWork}</span>
+                            <ArrowPuck direction="down" />
                         </a>
                         <ResumeButton locale={locale} />
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column - Image -->
+            <!-- Right Column - Portrait -->
             <div
                 class="relative order-2 lg:order-2 flex justify-center lg:justify-end"
             >
-                <div>
-                    <div class="relative">
-                        <!-- Wireframe Background -->
-                        <div
-                            class="absolute -inset-8 wireframe-visual opacity-20"
-                        >
-                        </div>
-
-                        <!-- Geometric Frame -->
-                        <div class="absolute -inset-4 border border-white/10">
-                        </div>
-                        <div class="absolute -inset-8 border border-white/5">
-                        </div>
-
-                        <!-- Blue Accent Corner -->
-                        <div
-                            class="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-accent"
-                        >
-                        </div>
-                        <div
-                            class="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-accent"
-                        >
-                        </div>
-
-                        <!-- Image Container -->
-                        <div
-                            class="image-skeleton is-loading relative w-72 h-80 md:w-80 md:h-96 lg:w-96 lg:h-[28rem] overflow-hidden"
-                        >
-                            <Image
-                                src={profileImage}
-                                alt={t.portraitAlt}
-                                width={500}
-                                height={600}
-                                class="w-full h-full object-cover object-top transition-all duration-500"
-                                priority
-                            />
-                            <!-- Overlay -->
-                            <div
-                                class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-                            >
-                            </div>
-                        </div>
-
-                        <!-- Location Tag -->
-                        <div
-                            class="absolute -bottom-6 left-0 right-0 flex justify-center"
-                        >
-                            <div
-                                class="flex items-center gap-2.5 px-5 py-3 bg-black border border-white/10"
-                            >
-                                <svg
-                                    class="h-4 w-4 shrink-0 text-accent"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.7"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
-                                    <circle cx="12" cy="10" r="2.5"></circle>
-                                </svg>
-                                <span
-                                    class="text-[0.65rem] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-muted whitespace-nowrap"
-                                    >{t.location}</span
-                                >
-                            </div>
-                        </div>
+                <figure class="hero-portrait">
+                    <div class="hero-portrait__photo image-skeleton is-loading">
+                        <Image
+                            src={profileImage}
+                            alt={t.portraitAlt}
+                            width={500}
+                            height={600}
+                            class="w-full h-full object-cover object-top"
+                            priority
+                        />
                     </div>
-                </div>
+
+                    <figcaption class="hero-portrait__caption">
+                        <span class="hero-portrait__place">
+                            <svg
+                                class="h-4 w-4 shrink-0 text-accent"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                            {t.location}
+                        </span>
+                        <!-- Filled in by the script below; stays hidden without JavaScript. -->
+                        <span class="hero-portrait__time" data-local-time hidden>
+                            <span class="sr-only">, </span><time></time> {t.localTime}
+                        </span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </div>
@@ -185,7 +131,7 @@ const t = siteContent[locale];
     <div
         class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 scroll-indicator"
     >
-        <span class="text-xs uppercase tracking-widest text-muted">{t.scroll}</span>
+        <span class="text-sm font-medium text-muted">{t.scroll}</span>
         <svg
             class="w-4 h-4 text-muted"
             fill="none"
@@ -193,23 +139,106 @@ const t = siteContent[locale];
             viewBox="0 0 24 24"
         >
             <path
-                stroke-linecap="square"
-                stroke-linejoin="miter"
+                stroke-linecap="round"
+                stroke-linejoin="round"
                 stroke-width="2"
                 d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
         </svg>
     </div>
 
-    <!-- Decorative Lines -->
-    <div class="absolute left-8 top-1/3 hidden lg:block">
-        <div
-            class="w-px h-32 bg-gradient-to-b from-transparent via-white/20 to-transparent"
-        >
-        </div>
-    </div>
 </section>
 
 <style>
+    /* Portrait as a raised card, built like the project cards: the photo
+       is inset with a concentric radius and the caption sits inside. It
+       rests at the depth other cards only reach on hover. */
+    .hero-portrait {
+        width: min(80vw, 22rem);
+        margin: 0;
+        padding: 0.5rem 0.5rem 0;
+        border-radius: 2rem;
+        background-color: var(--card);
+        background-image: var(--lift-fill);
+        box-shadow: var(--lift-card-hover);
+    }
+
+    /* Desktop: the hero fills one screen, and the name, intro, gaps and
+       portrait scale with the screen's height as well as its width. A short
+       laptop then shows everything, buttons included, without scrolling,
+       while a tall monitor keeps the full size. Each svh line has a vh line
+       before it for browsers without svh. */
+    @media (min-width: 1024px) {
+        .hero {
+            min-height: 100vh;
+            min-height: 100svh;
+            /* Clears the floating header. */
+            padding-top: 6rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .hero-name {
+            font-size: min(10rem, 12vw, 18vh);
+            font-size: min(10rem, 12vw, 18svh);
+            margin-bottom: clamp(1rem, 3vh, 1.5rem);
+            margin-bottom: clamp(1rem, 3svh, 1.5rem);
+        }
+
+        .hero-intro {
+            font-size: clamp(1.125rem, 3.2vh, 1.5rem);
+            font-size: clamp(1.125rem, 3.2svh, 1.5rem);
+            margin-bottom: clamp(1.5rem, 5vh, 3rem);
+            margin-bottom: clamp(1.5rem, 5svh, 3rem);
+        }
+
+        /* The card is about 1.2 times as tall as it is wide plus its caption,
+           and keeps 14rem of the screen for the header and breathing room. */
+        .hero-portrait {
+            width: min(24rem, calc((100vh - 14rem) / 1.2));
+            width: min(24rem, calc((100svh - 14rem) / 1.2));
+        }
+    }
+
+    /* The scroll hint sits in the hero's bottom edge; only tall screens
+       have room for it below the buttons. */
+    @media (max-height: 899px) {
+        .scroll-indicator {
+            display: none !important;
+        }
+    }
+
+    .hero-portrait__photo {
+        position: relative;
+        aspect-ratio: 5 / 6;
+        overflow: hidden;
+        border-radius: 1.5rem;
+        background-color: var(--accent-soft);
+    }
+
+    .hero-portrait__caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.875rem 0.75rem 1rem;
+        color: var(--foreground);
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .hero-portrait__place {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .hero-portrait__time {
+        color: var(--muted-foreground);
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
     .font-display {
         font-family: var(--font-display);
     }
@@ -220,16 +249,16 @@ const t = siteContent[locale];
 
     .upwork-word {
         display: inline-block;
-        color: #14a800;
+        color: #0a6600;
         font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
         background-image: linear-gradient(
             96deg,
-            #14a800 0%,
-            #37d55f 48%,
-            #8be66f 68%,
-            #14a800 100%
+            #0d7a00 0%,
+            #0a6600 48%,
+            #166534 68%,
+            #0d7a00 100%
         );
         background-clip: text;
         -webkit-background-clip: text;
@@ -239,11 +268,11 @@ const t = siteContent[locale];
     }
 
     .upwork-word:hover {
-        filter: brightness(1.2);
+        filter: brightness(0.85);
     }
 
     .upwork-word:focus-visible {
-        outline-color: #8be66f;
+        outline-color: #0a6600;
         outline-offset: 4px;
     }
 
@@ -274,15 +303,54 @@ const t = siteContent[locale];
     }
 
     .success-mark__stroke--one {
-        stroke: #3b82f6;
+        stroke: var(--accent);
         stroke-width: 2.2;
         opacity: 0.95;
     }
 
     .success-mark__stroke--two {
-        stroke: #60a5fa;
+        stroke: var(--accent-light);
         stroke-width: 1.6;
         opacity: 0.72;
     }
 
 </style>
+
+<script>
+    // Shows the current time in Tunisia next to the portrait, refreshed on the
+    // minute. Without JavaScript the caption shows only the country.
+    let localTimeTimer: number | undefined;
+
+    const startLocalTime = () => {
+        window.clearTimeout(localTimeTimer);
+        const wrapper = document.querySelector<HTMLElement>("[data-local-time]");
+        const output = wrapper?.querySelector("time");
+        if (!wrapper || !output) return;
+
+        let format: Intl.DateTimeFormat;
+        try {
+            format = new Intl.DateTimeFormat(document.documentElement.lang || "en", {
+                timeZone: "Africa/Tunis",
+                hour: "2-digit",
+                minute: "2-digit",
+                hourCycle: "h23",
+            });
+        } catch {
+            return;
+        }
+
+        const tick = () => {
+            const now = new Date();
+            const value = format.format(now);
+            output.textContent = value;
+            output.dateTime = value;
+            wrapper.hidden = false;
+            localTimeTimer = window.setTimeout(tick, 60_000 - (now.getTime() % 60_000) + 50);
+        };
+
+        tick();
+    };
+
+    document.addEventListener("astro:page-load", startLocalTime);
+    document.addEventListener("astro:before-swap", () => window.clearTimeout(localTimeTimer));
+</script>

@@ -22,13 +22,16 @@ export default defineConfig({
 
   integrations: [
     react(),
-    sitemap({ customPages: groupedStaticPages.sitemapPages }),
+    sitemap({
+      customPages: groupedStaticPages.sitemapPages,
+      filter: (page) => !new URL(page).pathname.startsWith('/preview-handoff/'),
+    }),
     groupedStaticPages.integration,
   ],
   redirects: {
     '/services': '/projects',
   },
   image: {
-    domains: ['youssef.tn', 'dhibi.tn'],
+    domains: [new URL(site).hostname, 'dhibi.tn'],
   },
 });

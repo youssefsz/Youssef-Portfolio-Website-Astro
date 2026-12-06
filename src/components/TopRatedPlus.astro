@@ -42,7 +42,7 @@ const { variant = "inline" } = Astro.props;
   .top-rated-plus {
     display: inline-flex;
     align-items: center;
-    color: #f472b6;
+    color: #be185d;
     font-weight: 600;
     line-height: inherit;
     white-space: nowrap;
@@ -56,11 +56,9 @@ const { variant = "inline" } = Astro.props;
   .top-rated-plus--badge {
     gap: 0.5rem;
     width: fit-content;
-    padding: 0.3rem 0.65rem 0.3rem 0.4rem;
-    border: 1px solid rgba(246, 109, 188, 0.3);
-    border-radius: 0.375rem;
-    background: rgba(246, 109, 188, 0.07);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+    padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    background: #f7e1ea;
     font-size: 0.875rem;
     line-height: 1.25;
   }
@@ -87,12 +85,12 @@ const { variant = "inline" } = Astro.props;
   .top-rated-plus__text {
     background-image: repeating-linear-gradient(
       90deg,
-      #f472b6 0%,
-      #fb7185 12%,
-      #fff1f7 20%,
-      #f0abfc 27%,
-      #ec4899 38%,
-      #f472b6 50%
+      #be185d 0%,
+      #9d174d 12%,
+      #be185d 20%,
+      #a21caf 27%,
+      #86198f 38%,
+      #be185d 50%
     );
     background-position: 0% 50%;
     background-size: 200% 100%;
@@ -113,7 +111,7 @@ const { variant = "inline" } = Astro.props;
     position: absolute;
     width: 0.32em;
     aspect-ratio: 1;
-    background: #fbcfe8;
+    background: #ec4899;
     clip-path: polygon(
       50% 0%,
       59% 38%,
@@ -124,7 +122,7 @@ const { variant = "inline" } = Astro.props;
       0% 50%,
       41% 38%
     );
-    filter: drop-shadow(0 0 0.22em rgba(244, 114, 182, 0.75));
+    filter: drop-shadow(0 0 0.18em rgb(236 72 153 / 0.45));
     opacity: 0.28;
     transform: scale(0.7) rotate(8deg);
     animation: top-rated-plus-twinkle 1.6s linear infinite;

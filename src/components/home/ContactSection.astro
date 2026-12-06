@@ -1,6 +1,6 @@
 ---
+import SectionHeader from "./SectionHeader.astro";
 // Contact Section - Simple CTA buttons
-import { Image } from "astro:assets";
 import upworkIcon from "../../assets/icons/upwork.svg";
 import { profileLinks } from "../../data/profile";
 import type { Locale } from "../../i18n/content";
@@ -14,34 +14,18 @@ const { locale = "en" } = Astro.props;
 const t = siteContent[locale];
 ---
 
-<section class="py-32 relative" id="contact">
+<section class="py-24 md:py-32 relative" id="contact">
     <div class="container-main relative z-10">
-        <!-- Section Header - Centered -->
-        <div class="text-center mb-16 flex flex-col items-center">
-            <div>
-                <div class="number-display mb-4">// 05</div>
-            </div>
-
-            <h2 class="display-lg mb-6">
-                <span class="block">
-                    <span class="block">{t.sections.contactTop}</span>{" "}
-                    <span class="text-outline-hover">
-                        <span class="outline-text">{t.sections.contactBottom}</span>
-                        <span class="filled-text" aria-hidden="true" data-text={t.sections.contactBottom}></span>
-                    </span>
-                </span>
-            </h2>
-
-            <div>
-                <p class="text-muted text-lg max-w-xl mx-auto">
-                    {t.sections.contactIntro}
-                </p>
-            </div>
-        </div>
+        <SectionHeader
+            index="05"
+            top={t.sections.contactTop}
+            bottom={t.sections.contactBottom}
+            intro={t.sections.contactIntro}
+        />
 
         <!-- Contact CTAs -->
         <div
-            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto"
+            class="grid grid-cols-1 sm:grid-cols-2 min-[75rem]:grid-cols-3 gap-4 max-w-4xl mx-auto"
         >
             <!-- Email CTA -->
             <div class="contact-card contact-details-card h-full">
@@ -53,14 +37,14 @@ const t = siteContent[locale];
                         viewBox="0 0 24 24"
                     >
                         <path
-                            stroke-linecap="square"
-                            stroke-linejoin="miter"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
                             stroke-width="1.5"
                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                         ></path>
                     </svg>
                 </div>
-                <div class="text-xs uppercase tracking-wider text-muted mb-2">
+                <div class="text-sm font-medium text-muted mb-1.5">
                     {t.contact.email}
                 </div>
                 <div class="contact-value-row">
@@ -71,7 +55,7 @@ const t = siteContent[locale];
                         id="contact-email"
                     >
                         <span
-                            class="text-white font-medium group-hover:text-accent transition-colors break-all"
+                            class="text-foreground font-medium group-hover:text-accent transition-colors break-all"
                         >
                             {email}
                         </span>
@@ -129,14 +113,14 @@ const t = siteContent[locale];
                         viewBox="0 0 24 24"
                     >
                         <path
-                            stroke-linecap="square"
-                            stroke-linejoin="miter"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
                             stroke-width="1.5"
                             d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                         ></path>
                     </svg>
                 </div>
-                <div class="text-xs uppercase tracking-wider text-muted mb-2">
+                <div class="text-sm font-medium text-muted mb-1.5">
                     {t.contact.phone}
                 </div>
                 <div class="contact-value-row">
@@ -146,7 +130,7 @@ const t = siteContent[locale];
                         id="contact-phone"
                     >
                         <span
-                            class="text-white font-medium group-hover:text-accent transition-colors"
+                            class="text-foreground font-medium group-hover:text-accent transition-colors"
                         >
                             {phone}
                         </span>
@@ -195,7 +179,7 @@ const t = siteContent[locale];
 
             <!-- Upwork CTA -->
             <div
-                class="h-full sm:col-span-2 md:col-span-1 flex justify-center"
+                class="h-full sm:col-span-2 min-[75rem]:col-span-1 flex justify-center"
             >
                 <a
                     href={upworkUrl}
@@ -204,20 +188,20 @@ const t = siteContent[locale];
                     class="contact-card contact-link group h-full w-full"
                     id="contact-upwork"
                 >
-                    <div class="contact-icon image-skeleton is-loading">
-                        <Image
-                            src={upworkIcon}
-                            alt="Upwork"
-                            class="w-6 h-6 brightness-0 invert"
-                        />
+                    <div class="contact-icon">
+                        <span
+                            class="upwork-icon"
+                            style={`--icon: url(${upworkIcon.src})`}
+                            aria-hidden="true"
+                        ></span>
                     </div>
                     <div
-                        class="text-xs uppercase tracking-wider text-muted mb-2"
+                        class="text-sm font-medium text-muted mb-1.5"
                     >
                         Upwork
                     </div>
                     <div
-                        class="text-white font-medium group-hover:text-accent transition-colors flex items-center gap-2"
+                        class="text-foreground font-medium group-hover:text-accent transition-colors flex items-center gap-2"
                     >
                         {t.contact.visitProfile}
                         <svg
@@ -227,8 +211,8 @@ const t = siteContent[locale];
                             viewBox="0 0 24 24"
                         >
                             <path
-                                stroke-linecap="square"
-                                stroke-linejoin="miter"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
                                 stroke-width="2"
                                 d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                             ></path>
@@ -238,24 +222,15 @@ const t = siteContent[locale];
             </div>
         </div>
     </div>
-
-    <!-- Background Decoration -->
-    <div
-        class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-    >
-    </div>
 </section>
 
 <style>
     .contact-card {
         position: relative;
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.08) 0%,
-            rgba(255, 255, 255, 0.04) 100%
-        );
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        transition: all 0.3s ease;
+        border-radius: var(--radius-card);
+        background-color: var(--card);
+        background-image: var(--lift-fill);
+        box-shadow: var(--lift-card);
     }
 
     .contact-link,
@@ -289,13 +264,19 @@ const t = siteContent[locale];
         min-width: 0;
     }
 
-    .contact-card:hover {
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.12) 0%,
-            rgba(255, 255, 255, 0.06) 100%
-        );
-        border-color: rgba(255, 255, 255, 0.25);
+    /* Only the Upwork card is a link, so only it responds; the email and
+       phone cards stay still and their own buttons carry the hover. */
+    .contact-link {
+        transition: box-shadow 0.35s var(--ease-out);
+    }
+
+    .contact-link:hover {
+        box-shadow: var(--lift-card-hover);
+    }
+
+    .contact-link:active {
+        box-shadow: var(--lift-card);
+        transition-duration: var(--press-in);
     }
 
     .contact-icon {
@@ -304,15 +285,18 @@ const t = siteContent[locale];
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        margin-bottom: 1.5rem;
-        color: white;
-        transition: all 0.3s ease;
+        border-radius: 999px;
+        background-color: var(--accent);
+        margin-bottom: 1.25rem;
+        color: var(--accent-foreground);
     }
 
-    .contact-card:hover .contact-icon {
-        border-color: var(--accent);
-        color: var(--accent);
+    .upwork-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        background-color: currentColor;
+        -webkit-mask: var(--icon) center / contain no-repeat;
+        mask: var(--icon) center / contain no-repeat;
     }
 
     .copy-button {
@@ -332,15 +316,15 @@ const t = siteContent[locale];
     }
 
     .copy-button:hover {
-        color: white;
+        color: var(--foreground);
     }
 
     .copy-button svg {
         grid-area: 1 / 1;
         width: 1.375rem;
         height: 1.375rem;
-        stroke-linecap: square;
-        stroke-linejoin: miter;
+        stroke-linecap: round;
+        stroke-linejoin: round;
         stroke-width: 1.7;
         transition:
             opacity 180ms ease,
@@ -348,13 +332,13 @@ const t = siteContent[locale];
     }
 
     .check-icon {
-        color: #22c55e;
+        color: #15803d;
         opacity: 0;
         transform: scale(0.65);
     }
 
     .copy-button.is-copied {
-        color: #22c55e;
+        color: #15803d;
     }
 
     .copy-button.is-copied .copy-icon {

@@ -26,5 +26,8 @@ pnpm-debug.log*
 # local editor settings
 .vscode/
 
+# local design skill output
+/.taste-skill/
+
 # legacy server-rendered project; static migration only
 public/redicrects/Nurzhol/

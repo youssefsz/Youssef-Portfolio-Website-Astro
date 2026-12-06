@@ -93,13 +93,21 @@ Confirm the English and French pages visually at desktop and narrow mobile width
 
 ## Deployment
 
-Production uses the blue-green services in `docker-compose.yml`. On the VPS, the repository lives in `~/landing-page` and `deploy.sh` builds the inactive service, waits for its health check, then stops the previous service.
+Deploy the portfolio from `~/landing-page` on the VPS. The deployment script builds the inactive service, waits for its health check, then stops the previous service.
 
 ```bash
 ssh myvps
 cd ~/landing-page
 git pull --ff-only
 ./deploy.sh
+```
+
+Once the portfolio is live, deploy the handoff for `new.youssef.tn` from its separate checkout.
+
+```bash
+cd ~/new-design-landing-page
+git pull --ff-only
+./deploy.sh handoff
 ```
 
 Deploy only committed changes that have passed `pnpm verify`. When `/robots.txt` changes, confirm Cloudflare is still bypassing cache for that path or purge the cached URL before validating the public response.

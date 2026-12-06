@@ -12,7 +12,7 @@ export function TestimonialTrigger({ label, tabIndex, onClick }: TestimonialTrig
     <button
       type="button"
       tabIndex={tabIndex}
-      className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-500"
+      className="absolute inset-0 z-10 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
       aria-label={label}
       aria-haspopup="dialog"
       onClick={onClick}

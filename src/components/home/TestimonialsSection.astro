@@ -1,4 +1,5 @@
 ---
+import SectionHeader from "./SectionHeader.astro";
 import { TestimonialsMarquee } from "../ui/TestimonialsMarquee";
 import type { Locale } from "../../i18n/content";
 import { getTestimonials, siteContent } from "../../i18n/content";
@@ -10,32 +11,15 @@ const testimonials = getTestimonials(locale);
 ---
 
 <section class="py-32 relative overflow-hidden" id="testimonials">
-  <!-- Section Background -->
-  <div class="pointer-events-none absolute inset-0 grid-bg opacity-30"></div>
-
   <div class="container-main relative z-10">
-    <!-- Section Header - Centered -->
-    <div class="text-center mb-20 flex flex-col items-center">
-      <div>
-        <div class="number-display mb-4">// 04</div>
-      </div>
-
-      <h2 id="testimonials-heading" tabindex="-1" class="display-lg mb-6">
-        <span class="block">
-          <span class="block">{t.sections.testimonialsTop}</span>{" "}
-          <span class="text-outline-hover">
-            <span class="outline-text">{t.sections.testimonialsBottom}</span>
-            <span class="filled-text" aria-hidden="true" data-text={t.sections.testimonialsBottom}></span>
-          </span>
-        </span>
-      </h2>
-
-      <div>
-        <p class="text-muted text-lg max-w-2xl mx-auto">
-          {t.sections.testimonialsIntro}
-        </p>
-      </div>
-    </div>
+    <SectionHeader
+        index="04"
+        top={t.sections.testimonialsTop}
+        bottom={t.sections.testimonialsBottom}
+        intro={t.sections.testimonialsIntro}
+        headingId="testimonials-heading"
+        focusable
+    />
 
     <div>
       <TestimonialsMarquee client:visible testimonials={testimonials} labels={t.testimonialDialog} locale={locale} />

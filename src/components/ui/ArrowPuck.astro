@@ -1,0 +1,21 @@
+---
+// Round arrow badge used inside .btn-primary / .btn-secondary and on project cards.
+// "right" moves on to another page, "down" scrolls within the page,
+// "external" opens a new tab.
+interface Props {
+    direction?: "right" | "down" | "external";
+    variant?: "button" | "card";
+}
+
+const { direction = "right", variant = "button" } = Astro.props;
+---
+
+<span
+    class={variant === "card" ? "project-card-puck" : "btn-puck"}
+    data-arrow={direction}
+    aria-hidden="true"
+>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+    </svg>
+</span>

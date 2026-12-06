@@ -1,4 +1,5 @@
 ---
+import SectionHeader from "./SectionHeader.astro";
 import type { Locale } from "../../i18n/content";
 import { getSkills, siteContent } from "../../i18n/content";
 
@@ -8,70 +9,50 @@ const t = siteContent[locale];
 const skills = getSkills(locale);
 ---
 
-<section class="py-32 relative" id="skills">
-  <!-- Section Background -->
-  <div class="absolute inset-0 grid-bg opacity-30"></div>
-
+<section class="skills-band relative py-24 md:py-32" id="skills">
   <div class="container-main relative z-10">
-    <!-- Section Header - Centered -->
-    <div class="text-center mb-20 flex flex-col items-center">
-      <div>
-        <div class="number-display mb-4">// 02</div>
-      </div>
-
-      <h2 class:list={["display-lg mb-6", locale === "fr" && "max-[24rem]:[font-size:min(3rem,13vw)]"]}>
-        <span class="block">
-          <span class="block">{t.sections.skillsTop}</span>{" "}
-          <span class="text-outline-hover">
-            <span class="outline-text">{t.sections.skillsBottom}</span>
-            <span class="filled-text" aria-hidden="true" data-text={t.sections.skillsBottom}></span>
-          </span>
-        </span>
-      </h2>
-
-      <div>
-        <p class="text-muted text-lg max-w-2xl mx-auto">
-          {t.sections.skillsIntro}
-        </p>
-      </div>
-    </div>
+    <SectionHeader
+        index="02"
+        top={t.sections.skillsTop}
+        bottom={t.sections.skillsBottom}
+        intro={t.sections.skillsIntro}
+        headingClass={locale === "fr" ? "max-[24rem]:[font-size:min(3rem,13vw)]" : undefined}
+    />
 
     <!-- Skills Grid - Shared Card Style -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="card-grid">
       {
         skills.map((category) => (
           <div class="h-full">
-            <div class="content-card group h-full p-8 flex flex-col relative bg-black border border-white/10 overflow-hidden transition-colors duration-300 hover:border-white/25">
-              <!-- Background Gradient -->
-              <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-white/0 -z-10 transition-opacity duration-300 group-hover:opacity-100"></div>
+            <div class="content-card h-full p-7 md:p-8 flex flex-col">
               
               <!-- Category Title -->
-              <h3 class="text-xl font-bold mb-8 text-white tracking-tight">
+              <h3 class="text-xl mb-6 text-foreground">
                 {category.category}
               </h3>
               
               <!-- Skills List -->
-              <div class="grid grid-cols-2 gap-y-8 gap-x-4">
+              <div class="skill-list">
                 {category.items.map((skill) => (
                   <a 
                     href={skill.url} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    class="flex items-center gap-3 group/skill cursor-pointer"
+                    class="skill-link flex items-center gap-2.5 group/skill"
                     aria-label={locale === "fr" ? `Visiter le site de ${skill.name}` : `Visit ${skill.name} website`}
                   >
-                    <div class="image-skeleton is-loading relative w-10 h-10 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover/skill:scale-110">
+                    <div class="image-skeleton is-loading relative w-9 h-9 flex-shrink-0 flex items-center justify-center rounded-lg transition-transform duration-300 group-hover/skill:scale-110 motion-reduce:transition-none motion-reduce:group-hover/skill:scale-100">
                       <img 
                         src={skill.icon} 
                         alt={locale === "fr" ? `Logo ${skill.name}` : `${skill.name} logo`}
-                        class={`w-8 h-8 object-contain ${skill.className || ''}`}
+                        class="w-7 h-7 object-contain"
                         loading="lazy"
-                        width="32"
-                        height="32"
+                        width="28"
+                        height="28"
                         decoding="async"
                       />
                     </div>
-                    <span class="text-sm font-medium text-muted group-hover/skill:text-white transition-colors">
+                    <span class="min-w-0 text-[0.9375rem] font-medium text-foreground">
                       {skill.name}
                     </span>
                   </a>
@@ -83,27 +64,44 @@ const skills = getSkills(locale);
       }
     </div>
 
-    <style>
-      .content-card {
-        isolation: isolate;
-      }
-      /* Hover Gradient Effect */
-      .content-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.06) 0%,
-            rgba(255, 255, 255, 0.03) 100%
-        );
-        z-index: -1;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-      }
-      .content-card:hover::after {
-        opacity: 1;
-      }
-    </style>
   </div>
 </section>
+
+<style>
+  .skills-band {
+    margin-inline: 0.5rem;
+    border-radius: 2rem;
+    background-color: var(--secondary);
+  }
+
+  @media (min-width: 768px) {
+    .skills-band {
+      margin-inline: 1rem;
+      border-radius: 2.5rem;
+    }
+  }
+
+  /* Two skills per row when the card has room, one when it doesn't. A
+     column needs 9rem: padding, logo, gap and the longest single word
+     ("PostgreSQL"). This follows the card's width, not the screen's. */
+  .skill-list {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, max(9rem, calc((100% - 0.5rem) / 2))), 1fr)
+    );
+    gap: 0.5rem;
+  }
+
+  .skill-link {
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.375rem;
+    border-radius: 0.875rem;
+    transition: background-color 0.2s ease;
+  }
+
+  .skill-link:hover {
+    background-color: var(--background);
+  }
+</style>
