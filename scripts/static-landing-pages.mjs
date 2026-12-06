@@ -95,7 +95,7 @@ function collectHtmlUrls(directory, relativeDirectory, siteUrl, urls) {
  *
  * Source: public/redicrects/DocScanner/index.html
  * Output: dist/DocScanner/index.html
- * URL:    https://new.youssef.tn/DocScanner/
+ * URL:    https://youssef.tn/DocScanner/
  *
  * @param {{ sourceDir: URL, siteUrl: string }} options
  */

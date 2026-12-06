@@ -1,6 +1,6 @@
 # Youssef Dhibi portfolio
 
-[new.youssef.tn](https://new.youssef.tn) is Youssef Dhibi's bilingual portfolio. It is a statically generated Astro site with English and French pages, a project catalog, client testimonials, structured metadata, and machine-readable versions of the main content.
+[youssef.tn](https://youssef.tn) is Youssef Dhibi's bilingual portfolio. It is a statically generated Astro site with English and French pages, a project catalog, client testimonials, structured metadata, and machine-readable versions of the main content.
 
 ![Portfolio preview](public/og-img.png)
 
@@ -93,13 +93,21 @@ Confirm the English and French pages visually at desktop and narrow mobile width
 
 ## Deployment
 
-The redesign uses its own blue-green services in `docker-compose.yml`. Deploy it from `~/new-design-landing-page` on the VPS. The original `youssef.tn` site runs from `~/landing-page`. The deployment script builds the inactive redesign service, waits for its health check, then stops the previous redesign service.
+Deploy the portfolio from `~/landing-page` on the VPS. The deployment script builds the inactive service, waits for its health check, then stops the previous service.
 
 ```bash
 ssh myvps
-cd ~/new-design-landing-page
+cd ~/landing-page
 git pull --ff-only
 ./deploy.sh
+```
+
+Once the portfolio is live, deploy the handoff for `new.youssef.tn` from its separate checkout.
+
+```bash
+cd ~/new-design-landing-page
+git pull --ff-only
+./deploy.sh handoff
 ```
 
 Deploy only committed changes that have passed `pnpm verify`. When `/robots.txt` changes, confirm Cloudflare is still bypassing cache for that path or purge the cached URL before validating the public response.

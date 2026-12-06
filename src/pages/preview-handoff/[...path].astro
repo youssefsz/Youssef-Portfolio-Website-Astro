@@ -1,0 +1,125 @@
+---
+import "../../styles/global.css";
+import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import Logo from "../../components/layout/Logo.astro";
+import ArrowPuck from "../../components/ui/ArrowPuck.astro";
+import { siteContent } from "../../i18n/content";
+
+export function getStaticPaths() {
+    return (["en", "fr"] as const).flatMap((locale) => {
+        const { homePath, projectsPath } = siteContent[locale];
+        return [homePath, projectsPath].map((destinationPath) => ({
+            params: { path: destinationPath.slice(1, -1) || undefined },
+            props: { locale, destinationPath },
+        }));
+    });
+}
+
+const { locale, destinationPath } = Astro.props;
+const t = siteContent[locale].handoff;
+const destination = new URL(destinationPath, Astro.site);
+const delay = 10;
+---
+
+<!doctype html>
+<html lang={locale}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={t.description} />
+        <meta name="robots" content="noindex, follow" />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+        <title>{t.title} | Youssef Dhibi</title>
+        <noscript>
+            <meta http-equiv="refresh" content={`${delay};url=${destination.href}`} />
+        </noscript>
+    </head>
+    <body>
+        <main class="handoff">
+            <div class="content-card handoff-card">
+                <div aria-hidden="true"><Logo /></div>
+                <h1>{t.title}</h1>
+                <p class="handoff-description">{t.description}</p>
+                <a class="btn-primary" href={destination.href} data-handoff-link>
+                    <span class="btn-label">{t.continue.replace("{domain}", destination.hostname)}</span>
+                    <ArrowPuck />
+                </a>
+                <p class="handoff-countdown">
+                    {t.countdown}
+                    <span data-handoff-delay={delay}>0:{delay}</span>
+                </p>
+            </div>
+        </main>
+    </body>
+</html>
+
+<style>
+    .handoff {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+    }
+
+    .handoff-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: min(100%, 36rem);
+        padding: clamp(1.5rem, 5vw, 3rem);
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 1.4rem;
+        font-size: clamp(2rem, 5vw, 3.25rem);
+    }
+
+    .handoff-description {
+        margin-top: 0.75rem;
+        color: var(--muted-foreground);
+        text-wrap: pretty;
+    }
+
+    .btn-primary {
+        margin-top: 1.75rem;
+        max-width: 100%;
+    }
+
+    .handoff-countdown {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        margin-top: 1.15rem;
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+    }
+
+    [data-handoff-delay] {
+        color: var(--accent-dark);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+    }
+</style>
+
+<script>
+    const countdown = document.querySelector<HTMLElement>("[data-handoff-delay]");
+    const link = document.querySelector<HTMLAnchorElement>("[data-handoff-link]");
+
+    if (countdown && link) {
+        const deadline = Date.now() + Number(countdown.dataset.handoffDelay) * 1000;
+        const timer = window.setInterval(() => {
+            const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+            countdown.textContent = `0:${String(seconds).padStart(2, "0")}`;
+
+            if (seconds === 0) {
+                window.clearInterval(timer);
+                window.location.replace(link.href);
+            }
+        }, 100);
+        window.addEventListener("pagehide", () => window.clearInterval(timer), { once: true });
+    }
+</script>

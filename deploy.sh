@@ -5,17 +5,38 @@
 
 set -e
 
-# The Compose service and container names share this prefix.
-PROJECT="new-design-landing-page"
+case "${1:-portfolio}" in
+  portfolio)
+    PROJECT="landing-page"
+    SERVICE_PREFIX="landing"
+    COMPOSE_FILE="docker-compose.yml"
+    ;;
+  handoff)
+    PROJECT="new-design-landing-page"
+    SERVICE_PREFIX="$PROJECT"
+    COMPOSE_FILE="docker-compose.handoff.yml"
+    ;;
+  *)
+    echo "Usage: $0 [portfolio|handoff]" >&2
+    exit 2
+    ;;
+esac
+
+COMPOSE=(docker compose -p "$PROJECT" -f "$COMPOSE_FILE")
 
 # 1. Determine which container is currently running
 if docker ps --format '{{.Names}}' | grep -Fxq "${PROJECT}-blue"; then
-  TARGET="${PROJECT}-green"
-  CURRENT="${PROJECT}-blue"
+  TARGET_COLOR="green"
+  CURRENT_COLOR="blue"
 else
-  TARGET="${PROJECT}-blue"
-  CURRENT="${PROJECT}-green"
+  TARGET_COLOR="blue"
+  CURRENT_COLOR="green"
 fi
+
+TARGET="${PROJECT}-${TARGET_COLOR}"
+CURRENT="${PROJECT}-${CURRENT_COLOR}"
+TARGET_SERVICE="${SERVICE_PREFIX}-${TARGET_COLOR}"
+CURRENT_SERVICE="${SERVICE_PREFIX}-${CURRENT_COLOR}"
 
 echo "🚀 Starting Zero Downtime Deployment for $PROJECT..."
 echo "📍 Current active instance: ${CURRENT:-None}"
@@ -24,7 +45,7 @@ echo "🎯 Deploying to: $TARGET"
 # 2. Build and start the target container
 # We explicitly build to ensure we have the latest code
 echo "📦 Building and starting $TARGET..."
-docker compose up -d --build --force-recreate "$TARGET"
+"${COMPOSE[@]}" up -d --build --force-recreate "$TARGET_SERVICE"
 
 # 3. Wait for the health check to pass
 echo "🏥 Waiting for health check to pass..."
@@ -45,7 +66,7 @@ while [ $ATTEMPTS -lt $MAX_ATTEMPTS ]; do
     echo "Logs:"
     docker logs --tail 20 "$TARGET"
     echo "Stopping unhealthy container..."
-    docker compose stop "$TARGET"
+    "${COMPOSE[@]}" stop "$TARGET_SERVICE"
     exit 1
   fi
   
@@ -59,14 +80,14 @@ if [ $ATTEMPTS -eq $MAX_ATTEMPTS ]; then
   echo "Logs:"
   docker logs --tail 30 "$TARGET"
   echo "Stopping $TARGET..."
-  docker compose stop "$TARGET"
+  "${COMPOSE[@]}" stop "$TARGET_SERVICE"
   exit 1
 fi
 
 # 4. Stop the old container
 if docker ps --format '{{.Names}}' | grep -Fxq "$CURRENT"; then
   echo "🛑 Stopping old instance ($CURRENT)..."
-  docker compose stop "$CURRENT"
+  "${COMPOSE[@]}" stop "$CURRENT_SERVICE"
 fi
 
 echo "✨ Deployment Complete Successfully!"

@@ -71,6 +71,7 @@ For responsive UI changes, inspect at least one narrow mobile viewport and one d
 ## Deployment boundaries
 
 - Do not deploy, push, change Cloudflare settings, or modify VPS state unless the owner asks for it in the current task.
-- When deployment is requested, commit and push the verified local change first. On the VPS, use `git pull --ff-only` in `~/new-design-landing-page`, then run `./deploy.sh`. Keep the original site in `~/landing-page`.
-- After deployment, verify the public English and French routes and any changed headers or discovery files through `https://new.youssef.tn`.
+- When deployment is requested, commit and push the verified local change first. On the VPS, use `git pull --ff-only` in `~/landing-page`, then run `./deploy.sh` for the portfolio.
+- Deploy the preview handoff separately. In `~/new-design-landing-page`, run `git pull --ff-only` and `./deploy.sh handoff` after verifying the portfolio is live.
+- After deployment, verify the English and French portfolio routes, headers, and discovery files at `https://youssef.tn`. Check the countdown and Continue link at `https://new.youssef.tn` when the handoff changes.
 - Cloudflare should bypass cache for `/robots.txt`. If public content is stale, inspect cache status and purge only the affected URLs instead of clearing the entire zone.

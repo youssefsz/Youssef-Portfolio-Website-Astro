@@ -1,9 +1,9 @@
-name: new-design-landing-page
+name: landing-page
 
 services:
-  new-design-landing-page-blue:
+  landing-blue:
     build: .
-    container_name: new-design-landing-page-blue
+    container_name: landing-page-blue
     restart: always
     networks:
       - traefik
@@ -19,14 +19,14 @@ services:
       retries: 3
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.new-design-landing-page-blue.rule=Host(`new.youssef.tn`)"
-      - "traefik.http.routers.new-design-landing-page-blue.entrypoints=websecure"
-      - "traefik.http.routers.new-design-landing-page-blue.tls.certresolver=cloudflare"
-      - "traefik.http.services.new-design-landing-page-blue.loadbalancer.server.port=80"
+      - "traefik.http.routers.landing-blue.rule=Host(`youssef.tn`) || Host(`www.youssef.tn`)"
+      - "traefik.http.routers.landing-blue.entrypoints=websecure"
+      - "traefik.http.routers.landing-blue.tls.certresolver=cloudflare"
+      - "traefik.http.services.landing-blue.loadbalancer.server.port=80"
 
-  new-design-landing-page-green:
+  landing-green:
     build: .
-    container_name: new-design-landing-page-green
+    container_name: landing-page-green
     restart: always
     networks:
       - traefik
@@ -42,10 +42,10 @@ services:
       retries: 3
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.new-design-landing-page-green.rule=Host(`new.youssef.tn`)"
-      - "traefik.http.routers.new-design-landing-page-green.entrypoints=websecure"
-      - "traefik.http.routers.new-design-landing-page-green.tls.certresolver=cloudflare"
-      - "traefik.http.services.new-design-landing-page-green.loadbalancer.server.port=80"
+      - "traefik.http.routers.landing-green.rule=Host(`youssef.tn`) || Host(`www.youssef.tn`)"
+      - "traefik.http.routers.landing-green.entrypoints=websecure"
+      - "traefik.http.routers.landing-green.tls.certresolver=cloudflare"
+      - "traefik.http.services.landing-green.loadbalancer.server.port=80"
 
 networks:
   traefik:

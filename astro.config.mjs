@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import { staticLandingPages } from './scripts/static-landing-pages.mjs';
 
-const site = 'https://new.youssef.tn';
+const site = 'https://youssef.tn';
 const groupedStaticPages = staticLandingPages({
   sourceDir: new URL('./public/redicrects/', import.meta.url),
   siteUrl: site,
@@ -22,7 +22,10 @@ export default defineConfig({
 
   integrations: [
     react(),
-    sitemap({ customPages: groupedStaticPages.sitemapPages }),
+    sitemap({
+      customPages: groupedStaticPages.sitemapPages,
+      filter: (page) => !new URL(page).pathname.startsWith('/preview-handoff/'),
+    }),
     groupedStaticPages.integration,
   ],
   redirects: {
