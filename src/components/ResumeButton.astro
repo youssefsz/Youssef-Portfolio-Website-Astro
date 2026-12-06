@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import ArrowPuck from "./ui/ArrowPuck.astro";
+import PillButtonContent from "./ui/PillButtonContent.astro";
 import ukFlag from "../assets/flags/united-kingdom.png";
 import frFlag from "../assets/flags/france.png";
 import type { Locale } from "../i18n/content";
@@ -12,8 +12,7 @@ const t = siteContent[locale].resume;
 ---
 
 <button type="button" class="btn-secondary group" id="resume-dialog-trigger" aria-controls="resume-dialog" aria-expanded="false" aria-haspopup="dialog">
-    <span class="btn-label">{t.button}</span>
-    <ArrowPuck />
+    <PillButtonContent label={t.button} />
 </button>
 
 <dialog id="resume-dialog" class="portfolio-dialog" aria-labelledby="resume-dialog-title" aria-describedby="resume-dialog-description">

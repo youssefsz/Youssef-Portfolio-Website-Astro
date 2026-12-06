@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ArrowPuck from "../components/ui/ArrowPuck.astro";
+import PillButtonContent from "../components/ui/PillButtonContent.astro";
 
 const pageTitle = "404: System Malfunction | Youssef Dhibi";
 const pageDescription = "Error 404: The requested resource could not be found.";
@@ -33,12 +33,10 @@ const pageDescription = "Error 404: The requested resource could not be found.";
                 <div>
                     <div class="flex flex-wrap gap-4 justify-center">
                         <a href="/" class="btn-primary">
-                            <span class="btn-label font-mono">./return_home.sh</span>
-                            <ArrowPuck />
+                            <PillButtonContent label="./return_home.sh" labelClass="font-mono" />
                         </a>
                         <a href="/projects/" class="btn-secondary">
-                            <span class="btn-label font-mono">./view_projects.sh</span>
-                            <ArrowPuck />
+                            <PillButtonContent label="./view_projects.sh" labelClass="font-mono" />
                         </a>
                     </div>
                 </div>

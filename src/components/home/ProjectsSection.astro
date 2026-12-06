@@ -1,7 +1,7 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
 import ProjectCard from "../ProjectCard.astro";
-import ArrowPuck from "../ui/ArrowPuck.astro";
+import PillButtonContent from "../ui/PillButtonContent.astro";
 import { MAX_HOMEPAGE_PROJECTS } from "../../data/projects";
 import { ProjectCarousel } from "../ui/ProjectCarousel";
 import { getImage } from "astro:assets";
@@ -90,13 +90,7 @@ const carouselProjects = await Promise.all(
                 <div class="mt-12 text-center flex justify-center w-full">
                     <div class="w-full sm:w-auto">
                         <a href={t.projectsPath} class="btn-secondary w-full sm:w-auto">
-                            <span class="btn-label">
-                                {t.showAll}{" "}
-                                <span class="btn-meta">
-                                    (+{remainingCount} {t.more})
-                                </span>
-                            </span>
-                            <ArrowPuck />
+                            <PillButtonContent label={t.showAll} detail={`(+${remainingCount} ${t.more})`} />
                         </a>
                     </div>
                 </div>

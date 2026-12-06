@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 import profileImage from "../../assets/profile/ysf.jpg";
 import ResumeButton from "../ResumeButton.astro";
-import ArrowPuck from "../ui/ArrowPuck.astro";
+import PillButtonContent from "../ui/PillButtonContent.astro";
 import TopRatedPlus from "../TopRatedPlus.astro";
 import { profileLinks } from "../../data/profile";
 import type { Locale } from "../../i18n/content";
@@ -76,8 +76,7 @@ const t = siteContent[locale];
                             class="btn-primary"
                             id="hero-cta-primary"
                         >
-                            <span class="btn-label">{t.viewWork}</span>
-                            <ArrowPuck direction="down" />
+                            <PillButtonContent label={t.viewWork} direction="down" />
                         </a>
                         <ResumeButton locale={locale} />
                     </div>

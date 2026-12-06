@@ -288,22 +288,23 @@ html {
   }
 
   /* Buttons: one pill shape everywhere */
-  /* Pill button with an arrow puck. The puck's disc is the button's ::before,
-     clipped to a circle behind the arrow. On hover the circle opens to the
-     pill's far corner and the arrow turns to point where the link goes. */
+  /* The fill and its label share one clip so both colors change together as
+     the circle opens or closes. The arrow sits above both layers. */
   .btn-primary,
   .btn-secondary {
     --puck-bg: var(--card);
     --puck-fg: var(--primary);
-    --label-hover: var(--primary);
+    --puck-size: 2.5rem;
+    --puck-inset: 0.375rem;
+    --puck-center: calc(100% - var(--puck-inset) - var(--puck-size) / 2) 50%;
     position: relative;
     isolation: isolate;
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) var(--puck-size);
     align-items: center;
-    justify-content: space-between;
     gap: 0.875rem;
     min-height: 3.25rem;
-    padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+    padding: var(--puck-inset) var(--puck-inset) var(--puck-inset) 1.5rem;
     overflow: hidden;
     border: 0;
     border-radius: var(--radius-pill);
@@ -316,15 +317,20 @@ html {
     transition: transform var(--press-out);
   }
 
-  .btn-primary::before,
-  .btn-secondary::before {
-    --puck-center: calc(100% - 1.625rem) 50%;
-    content: "";
+  .btn-wipe {
     position: absolute;
-    z-index: -1;
+    z-index: 1;
     inset: 0;
+    display: grid;
+    grid-template-columns: inherit;
+    align-items: inherit;
+    gap: inherit;
+    padding: inherit;
     background-color: var(--puck-bg);
-    clip-path: circle(1.25rem at var(--puck-center));
+    color: var(--puck-fg);
+    pointer-events: none;
+    user-select: none;
+    clip-path: circle(calc(var(--puck-size) / 2) at var(--puck-center));
     transition: clip-path 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -338,30 +344,27 @@ html {
   .btn-secondary {
     --puck-bg: var(--foreground);
     --puck-fg: var(--card);
-    --label-hover: var(--card);
     background-color: var(--card);
     background-image: var(--lift-fill);
     color: var(--foreground);
     box-shadow: var(--lift-control);
   }
 
-  .btn-label {
-    position: relative;
-    transition: color 0.15s ease 0.05s;
-  }
-
   .btn-meta {
     color: var(--accent);
-    transition: color 0.15s ease 0.05s;
+  }
+
+  .btn-wipe .btn-meta {
+    color: inherit;
   }
 
   .btn-puck {
     position: relative;
+    z-index: 2;
     display: grid;
-    flex-shrink: 0;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: var(--puck-size);
+    height: var(--puck-size);
     border-radius: var(--radius-pill);
     color: var(--puck-fg);
   }
@@ -384,8 +387,8 @@ html {
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .btn-primary:hover::before,
-    .btn-secondary:hover::before {
+    .btn-primary:hover .btn-wipe,
+    .btn-secondary:hover .btn-wipe {
       clip-path: circle(145% at var(--puck-center));
       transition-duration: 0.4s;
       transition-timing-function: var(--ease-in-out);
@@ -396,21 +399,11 @@ html {
       transform: rotate(var(--arrow-hover, 0deg));
       transition-duration: 0.45s;
     }
-
-    .btn-primary:hover .btn-label,
-    .btn-secondary:hover .btn-label,
-    .btn-primary:hover .btn-meta,
-    .btn-secondary:hover .btn-meta {
-      color: var(--label-hover);
-      transition-duration: 0.18s;
-      transition-delay: 0.06s;
-    }
   }
 
 
-  /* Small raised controls: round icon buttons and text chips. On hover the
-     shade drops away and the control fills with ink; the shade is only a
-     few percent lighter than the card colour, so the swap doesn't show. */
+  /* Swap the foreground and surface in the same frame. The shadow can
+     transition without putting the icon or label between contrast pairs. */
   .btn-icon,
   .btn-chip {
     display: inline-flex;
@@ -423,8 +416,6 @@ html {
     box-shadow: var(--lift-control);
     cursor: pointer;
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
       box-shadow 0.2s ease,
       transform var(--press-out);
   }
@@ -572,10 +563,7 @@ html {
     background-image: var(--lift-fill);
     color: var(--foreground);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 8px rgb(27 28 30 / 0.18);
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      transform 0.25s var(--ease-out);
+    transition: transform 0.25s var(--ease-out);
   }
 
   .project-card-puck svg {
@@ -601,7 +589,7 @@ html {
       background-image: none;
       color: var(--card);
       transform: scale(1.08);
-      transition-duration: 0.3s, 0.3s, 0.4s;
+      transition-duration: 0.4s;
     }
 
     .project-card:hover .project-card-puck svg {
@@ -660,16 +648,18 @@ html {
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .btn-icon,
+    .btn-chip {
+      transition-property: box-shadow;
+    }
+
     .btn-primary,
     .btn-secondary,
-    .btn-icon,
-    .btn-chip,
-    .btn-primary::before,
-    .btn-secondary::before,
+    .btn-wipe,
     .btn-puck svg,
     .project-card-puck,
     .project-card-puck svg {
-      transition-property: background-color, color, box-shadow;
+      transition-property: none;
     }
 
     .btn-primary:active,
@@ -678,15 +668,6 @@ html {
     .btn-chip:active,
     .project-card:hover .project-card-puck {
       transform: none;
-    }
-
-    .btn-label,
-    .btn-meta,
-    .btn-primary:hover .btn-label,
-    .btn-secondary:hover .btn-label,
-    .btn-primary:hover .btn-meta,
-    .btn-secondary:hover .btn-meta {
-      transition: none;
     }
 
     .scroll-indicator {

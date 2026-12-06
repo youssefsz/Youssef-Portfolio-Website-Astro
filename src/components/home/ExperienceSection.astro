@@ -1,7 +1,7 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
 import TopRatedPlus from "../TopRatedPlus.astro";
-import ArrowPuck from "../ui/ArrowPuck.astro";
+import PillButtonContent from "../ui/PillButtonContent.astro";
 import type { Locale } from "../../i18n/content";
 import { getExperience, siteContent } from "../../i18n/content";
 
@@ -76,8 +76,7 @@ const { experience, education } = getExperience(locale);
                                 rel="noopener noreferrer"
                                 class="btn-secondary"
                             >
-                                <span class="btn-label">{t.sections.viewProfile}</span>
-                                <ArrowPuck direction="external" />
+                                <PillButtonContent label={t.sections.viewProfile} direction="external" />
                             </a>
                         </div>
                     )}

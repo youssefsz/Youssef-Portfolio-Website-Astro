@@ -1,0 +1,23 @@
+---
+import type { ComponentProps } from "astro/types";
+import ArrowPuck from "./ArrowPuck.astro";
+
+interface Props {
+    label: string;
+    detail?: string;
+    labelClass?: string;
+    direction?: ComponentProps<typeof ArrowPuck>["direction"];
+}
+
+const { label, detail, labelClass, direction } = Astro.props;
+---
+
+<span class:list={["btn-label", labelClass]}>
+    {label}{detail && <>{" "}<span class="btn-meta">{detail}</span></>}
+</span>
+<span class="btn-wipe" aria-hidden="true">
+    <span class:list={["btn-label", labelClass]}>
+        {label}{detail && <>{" "}<span class="btn-meta">{detail}</span></>}
+    </span>
+</span>
+<ArrowPuck direction={direction} />

@@ -3,7 +3,7 @@ import "../../styles/global.css";
 import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import displayFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import Logo from "../../components/layout/Logo.astro";
-import ArrowPuck from "../../components/ui/ArrowPuck.astro";
+import PillButtonContent from "../../components/ui/PillButtonContent.astro";
 import { siteContent } from "../../i18n/content";
 
 export function getStaticPaths() {
@@ -44,8 +44,7 @@ const delay = 10;
                 <h1>{t.title}</h1>
                 <p class="handoff-description">{t.description}</p>
                 <a class="btn-primary" href={destination.href} data-handoff-link>
-                    <span class="btn-label">{t.continue.replace("{domain}", destination.hostname)}</span>
-                    <ArrowPuck />
+                    <PillButtonContent label={t.continue.replace("{domain}", destination.hostname)} />
                 </a>
                 <p class="handoff-countdown">
                     {t.countdown}
