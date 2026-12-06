@@ -1,33 +1,29 @@
-/* Custom Fonts - Modern & Bold */
-@import "@fontsource-variable/space-grotesk";
+/* Fonts: Geist for display, Inter for text */
+@import "@fontsource-variable/geist";
 @import "@fontsource-variable/inter";
 
 @import "tailwindcss";
 @import "tw-animate-css";
 
 /* ============================================
-   DESIGN SYSTEM: DARK FUTURISTIC THEME
-   Domain: youssef.tn | Developer Portfolio
+   DESIGN SYSTEM: LIMEWASH AND SIDI BOU SAID BLUE
+   A soft warm ground, raised surfaces told apart by tone,
+   rounded arches and pill controls, one blue accent.
+   Domain: new.youssef.tn | Developer Portfolio
    ============================================ */
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Sharp Corners System */
-  --radius: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
-
   /* Color System */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-surface: var(--card);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-dark: var(--accent-dark);
+  --color-soft-ink: var(--soft-ink);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -42,6 +38,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-wash: var(--wash);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-wash-strong: var(--wash-strong);
+  --color-border-hover: var(--border-hover);
+  --color-border-strong: var(--border-strong);
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   @keyframes marquee {
@@ -63,62 +64,100 @@
 }
 
 :root {
-  /* True Black Background */
-  --background: #000000;
-  --foreground: #ffffff;
+  /* Ground and ink. The ground is a warm limewash, about 15% dimmer than white. */
+  --background: #efece6;
+  --foreground: #1b1c1e;
 
-  /* Card Colors */
-  --card: #0a0a0a;
-  --card-foreground: #ffffff;
-  --card-hover: #111111;
+  /* Raised surfaces sit one tone step above the ground */
+  --card: #faf9f6;
+  --card-foreground: #1b1c1e;
+  --card-hover: #ffffff;
 
-  /* Popover */
-  --popover: #0a0a0a;
-  --popover-foreground: #ffffff;
+  --popover: #faf9f6;
+  --popover-foreground: #1b1c1e;
 
-  /* Primary - White */
-  --primary: #ffffff;
-  --primary-foreground: #000000;
+  /* Primary action: Sidi Bou Said blue. White on it is 7.6:1. */
+  --primary: #1f4db0;
+  --primary-foreground: #ffffff;
+  --primary-hover: #173c8c;
 
-  /* Secondary */
-  --secondary: #1a1a1a;
-  --secondary-foreground: #ffffff;
+  /* Secondary controls and sunken areas sit one tone step below the ground */
+  --secondary: #e5e1d9;
+  --secondary-foreground: #1b1c1e;
+  --secondary-hover: #dad5cb;
 
-  /* Muted */
-  --muted: #1a1a1a;
-  --muted-foreground: #888888;
+  /* Muted text: 6.2:1 on the ground, 5.6:1 on --secondary */
+  --muted: #e5e1d9;
+  --muted-foreground: #56574f;
 
-  /* Blue Accent - Subtle */
-  --accent: #3b82f6;
+  /* Soft ink is for display-size type and decoration only (3.8:1 on the ground) */
+  --soft-ink: #7a776f;
+
+  /* Accent: 6.5:1 on the ground, 5.9:1 on --secondary */
+  --accent: #1f4db0;
   --accent-foreground: #ffffff;
-  --accent-light: #60a5fa;
-  --accent-dark: #1d4ed8;
+  --accent-light: #5b7fd1;
+  --accent-dark: #173c8c;
+  --accent-soft: #dde5f4;
 
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.2);
-  --border-focus: rgba(59, 130, 246, 0.5);
+  /* Lines are rare in this system; these exist for form fields and focus */
+  --border: rgb(27 28 30 / 0.08);
+  --border-hover: rgb(27 28 30 / 0.16);
+  --border-strong: rgb(27 28 30 / 0.4);
+  --border-focus: rgb(31 77 176 / 0.55);
 
-  /* Input */
-  --input: #0a0a0a;
+  /* Ink washes for hover states on raised surfaces */
+  --wash: rgb(27 28 30 / 0.04);
+  --wash-strong: rgb(27 28 30 / 0.07);
 
-  /* Ring */
-  --ring: #3b82f6;
+  /* Shadows only on things that float or are being lifted */
+  --shadow-soft: 0 1px 2px rgb(27 28 30 / 0.06), 0 12px 32px -14px rgb(27 28 30 / 0.22);
 
-  /* Destructive */
-  --destructive: #ef4444;
+  /* Soft lift: the one depth recipe for everything raised. A light
+     top-to-bottom shade, a white highlight on the top edge, and a shadow
+     tinted with the surface's own colour. Outlines on cards are inset so
+     scroll containers that clip their content never cut them off. */
+  --lift-fill: linear-gradient(
+    color-mix(in srgb, var(--card) 60%, white),
+    color-mix(in srgb, var(--card) 50%, var(--background))
+  );
+  --lift-accent-fill: linear-gradient(
+    color-mix(in srgb, var(--primary) 92%, white),
+    color-mix(in srgb, var(--primary) 92%, black)
+  );
+  --lift-card-edge: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -2px 0 rgb(27 28 30 / 0.04), inset 0 0 0 1px var(--border);
+  --lift-card: var(--lift-card-edge), 0 1px 2px rgb(27 28 30 / 0.08), 0 10px 20px -12px rgb(27 28 30 / 0.22);
+  --lift-card-hover: var(--lift-card-edge), 0 1px 2px rgb(27 28 30 / 0.1), 0 22px 40px -16px rgb(27 28 30 / 0.34);
+  --lift-control: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px var(--border), 0 1px 2px rgb(27 28 30 / 0.08), 0 6px 14px -6px rgb(27 28 30 / 0.18);
+  --lift-control-ink: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 0 0 1px var(--foreground), 0 1px 2px rgb(27 28 30 / 0.2), 0 8px 16px -6px rgb(27 28 30 / 0.32);
+  --lift-control-accent: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(23 60 140 / 0.3), 0 6px 14px -4px rgb(23 60 140 / 0.35);
+  /* Press: how far a control shrinks while held, how fast it goes in, and
+     how it springs back. */
+  --press-scale: 0.95;
+  --press-in: 0.08s;
+  --press-out: 0.2s var(--ease-out);
+  --lift-thumb: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px var(--border), 0 1px 3px rgb(27 28 30 / 0.14);
 
-  /* Font Families */
-  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --scrim: rgb(27 28 30 / 0.32);
+
+  /* Shape */
+  --radius-card: 1.5rem;
+  --radius-inner: 1rem;
+  --radius-pill: 999px;
+
+  --input: #faf9f6;
+  --ring: #1f4db0;
+  --destructive: #b42318;
+
+  --font-display: 'Geist Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
 
-  /* Grid line color */
-  --grid-line: rgba(255, 255, 255, 0.05);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.5, 0, 0.2, 1);
 }
 
-/* Force dark mode always */
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @layer base {
@@ -134,7 +173,7 @@ html {
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 10px;
   }
 
   ::-webkit-scrollbar-track {
@@ -142,11 +181,13 @@ html {
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--secondary-hover);
+    border: 2px solid var(--background);
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--soft-ink);
   }
 
   body {
@@ -157,7 +198,6 @@ html {
     overflow-x: hidden;
   }
 
-  /* Typography */
   h1,
   h2,
   h3,
@@ -165,365 +205,408 @@ html {
   h5,
   h6 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 650;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  /* Selection */
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
+    background-color: var(--accent-soft);
+    color: var(--accent-dark);
   }
 
-  /* Focus States */
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
 
-  /* Container */
   .container-main {
     width: 100%;
-    max-width: 1400px;
+    max-width: 1320px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 
   @media (min-width: 768px) {
     .container-main {
-      padding-left: 3rem;
-      padding-right: 3rem;
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
     }
   }
 
-  /* Display Headline - Massive */
+  /* Display type */
   .display-xl {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 18vw, 10rem);
+    font-size: clamp(3.75rem, 17vw, 9.5rem);
     font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
     overflow-wrap: normal;
     word-break: normal;
   }
 
   .display-lg {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 10vw, 6rem);
-    font-weight: 700;
+    font-size: clamp(2.75rem, 8vw, 5rem);
+    font-weight: 650;
     line-height: 0.95;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    letter-spacing: -0.045em;
   }
 
   .display-md {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 600;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 650;
     line-height: 1;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
+    letter-spacing: -0.04em;
   }
 
-  /* Text Outline */
-  .text-outline {
-    -webkit-text-stroke: 1px var(--foreground);
-    -webkit-text-fill-color: transparent;
+  /* Two-tone display titles: one word sits in soft ink and turns blue while
+     the whole title is hovered. A single colour transition, no overlay. */
+  .title-accent {
+    color: var(--soft-ink);
+    transition: color 0.3s ease;
   }
 
-  .text-outline-thick {
-    -webkit-text-stroke: 2px var(--foreground);
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* Text Outline with Hover Effect - Transitions from outline to filled accent */
-  .text-outline-hover {
-    position: relative;
-    display: inline-block;
-    cursor: default;
-  }
-
-  .text-outline-hover .outline-text {
-    -webkit-text-stroke: 1px var(--foreground);
-    -webkit-text-fill-color: transparent;
-    transition: opacity 0.4s ease;
-  }
-
-  .text-outline-hover .filled-text {
-    position: absolute;
-    left: 0;
-    top: 0;
+  .title-hover:hover .title-accent {
     color: var(--accent);
-    opacity: 0;
-    transition: opacity 0.4s ease;
   }
 
-  .text-outline-hover .filled-text::before {
-    content: attr(data-text);
-  }
-
-  .text-outline-hover:hover .outline-text {
-    opacity: 0;
-  }
-
-  .text-outline-hover:hover .filled-text {
-    opacity: 1;
-  }
-
-  /* Button Primary */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+  /* Small accent index above section titles */
+  .number-display {
     font-family: var(--font-display);
+    font-size: 0.9375rem;
     font-weight: 600;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
   }
 
-  .btn-primary:hover {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
-    transform: translateY(-2px) skewX(-12deg);
-  }
-
-  .btn-primary > * {
-    transition: transform 0.2s ease;
-  }
-
-  .btn-primary:hover > * {
-    transform: skewX(12deg);
-  }
-
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
-  }
-
-  .btn-primary:hover::before {
-    left: 100%;
-  }
-
-  /* Button Secondary (Outline) */
+  /* Buttons: one pill shape everywhere */
+  /* Pill button with an arrow puck. The puck's disc is the button's ::before,
+     clipped to a circle behind the arrow. On hover the circle opens to the
+     pill's far corner and the arrow turns to point where the link goes. */
+  .btn-primary,
   .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 1rem 2rem;
-    background-color: transparent;
-    color: var(--foreground);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: all 0.2s ease;
+    --puck-bg: var(--card);
+    --puck-fg: var(--primary);
+    --label-hover: var(--primary);
     position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    min-height: 3.25rem;
+    padding: 0.375rem 0.375rem 0.375rem 1.5rem;
     overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    transition: transform var(--press-out);
   }
 
-  .btn-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.1);
-    transform: skewX(-12deg);
-  }
-
+  .btn-primary::before,
   .btn-secondary::before {
-    content: '';
+    --puck-center: calc(100% - 1.625rem) 50%;
+    content: "";
     position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
+    z-index: -1;
+    inset: 0;
+    background-color: var(--puck-bg);
+    clip-path: circle(1.25rem at var(--puck-center));
+    transition: clip-path 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  .btn-primary {
+    background-color: var(--primary);
+    background-image: var(--lift-accent-fill);
+    color: var(--primary-foreground);
+    box-shadow: var(--lift-control-accent);
+  }
+
+  .btn-secondary {
+    --puck-bg: var(--foreground);
+    --puck-fg: var(--card);
+    --label-hover: var(--card);
+    background-color: var(--card);
+    background-image: var(--lift-fill);
+    color: var(--foreground);
+    box-shadow: var(--lift-control);
+  }
+
+  .btn-label {
+    position: relative;
+    transition: color 0.15s ease 0.05s;
+  }
+
+  .btn-meta {
+    color: var(--accent);
+    transition: color 0.15s ease 0.05s;
+  }
+
+  .btn-puck {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    color: var(--puck-fg);
+  }
+
+  .btn-puck svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    transform: rotate(var(--arrow-rest, -45deg));
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .btn-puck[data-arrow="down"] {
+    --arrow-rest: 45deg;
+    --arrow-hover: 90deg;
+  }
+
+  .btn-puck[data-arrow="external"] {
+    --arrow-rest: 0deg;
+    --arrow-hover: -45deg;
+  }
+
+  .btn-primary:hover::before,
   .btn-secondary:hover::before {
-    left: 100%;
+    clip-path: circle(145% at var(--puck-center));
+    transition-duration: 0.4s;
+    transition-timing-function: var(--ease-in-out);
   }
 
-  .btn-secondary > * {
-    transition: transform 0.2s ease;
+  .btn-primary:hover .btn-puck svg,
+  .btn-secondary:hover .btn-puck svg {
+    transform: rotate(var(--arrow-hover, 0deg));
+    transition-duration: 0.45s;
   }
 
-  .btn-secondary:hover > * {
-    transform: skewX(12deg);
+  .btn-primary:hover .btn-label,
+  .btn-secondary:hover .btn-label,
+  .btn-primary:hover .btn-meta,
+  .btn-secondary:hover .btn-meta {
+    color: var(--label-hover);
+    transition-duration: 0.18s;
+    transition-delay: 0.06s;
   }
 
-  /* Icon Button */
-  .btn-icon {
+
+  /* Small raised controls: round icon buttons and text chips. On hover the
+     shade drops away and the control fills with ink; the shade is only a
+     few percent lighter than the card colour, so the swap doesn't show. */
+  .btn-icon,
+  .btn-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border-radius: var(--radius-pill);
+    background-color: var(--card);
+    background-image: var(--lift-fill);
+    color: var(--foreground);
+    box-shadow: var(--lift-control);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform var(--press-out);
+  }
+
+  .btn-icon {
     width: 3rem;
     height: 3rem;
-    background-color: transparent;
-    color: var(--foreground);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    position: relative;
-    overflow: hidden;
   }
 
-  .btn-icon:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.1);
-    transform: skewX(-12deg);
-  }
-
-  .btn-icon::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
-  }
-
-  .btn-icon:hover::before {
-    left: 100%;
-  }
-
-  .btn-icon > * {
-    transition: transform 0.2s ease;
-  }
-
-  .btn-icon:hover > * {
-    transform: skewX(12deg);
-  }
-
-  /* Shared content card */
-  .content-card {
-    background-color: var(--card);
-    border: 1px solid var(--border);
-    padding: 2rem;
-    position: relative;
-    transition: all 0.3s ease;
-    overflow: hidden;
-  }
-
-  .content-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-  }
-
-  /* Input Dark */
-  .input-dark {
-    width: 100%;
-    padding: 1rem 1.25rem;
-    background-color: var(--input);
-    border: 1px solid var(--border);
-    color: var(--foreground);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    transition: all 0.2s ease;
-  }
-
-  .input-dark::placeholder {
+  .btn-chip {
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.875rem;
     color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
-  .input-dark:focus {
-    outline: none;
-    border-color: var(--border-focus);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  .btn-icon:hover:not(:disabled),
+  .btn-chip:hover {
+    background-color: var(--foreground);
+    background-image: none;
+    color: var(--background);
+    box-shadow: var(--lift-control-ink);
   }
 
-  .input-dark:hover {
-    border-color: var(--border-hover);
+  /* Click: a control shrinks a little while it is held. It goes in fast
+     and springs back slower, so even a quick click is felt. Hover never
+     moves anything; it only changes colour and fill. */
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-icon:active:not(:disabled),
+  .btn-chip:active {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--press-in);
   }
 
-  /* Grid Background Pattern */
-  .grid-bg {
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 60px 60px;
+  .btn-icon:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
   }
 
-  /* Wireframe Visual */
-  .wireframe-visual {
+  /* Raised card: soft-lift shading at a light depth so a grid of cards
+     stays calm. Cards are still; only clickable ones respond. */
+  .content-card {
     position: relative;
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    overflow: hidden;
   }
 
-  .wireframe-visual::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  .content-card,
+  .lift-card {
+    background-color: var(--card);
+    background-image: var(--lift-fill);
+    box-shadow: var(--lift-card);
   }
 
-  /* Section Divider */
-  .section-divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  /* A clickable card deepens its shadow on hover and settles back to rest
+     depth while pressed. Large surfaces don't shrink: it reads as wobble. */
+  .lift-card {
+    transition: box-shadow 0.35s var(--ease-out);
   }
 
-  /* Category Tag */
+  .lift-card:hover {
+    box-shadow: var(--lift-card-hover);
+  }
+
+  .lift-card:active {
+    box-shadow: var(--lift-card);
+    transition-duration: var(--press-in);
+  }
+
+  /* Card grid shared by the project and skill cards, so a card has the same
+     number of columns wherever it appears: one on phones, two on tablets,
+     three from 1200px, where each card gets about 370px. */
+  .card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Category chip */
   .category-tag {
     display: inline-flex;
     align-items: center;
-    padding: 0.375rem 0.75rem;
-    background-color: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-family: var(--font-display);
-    font-size: 0.625rem;
+    width: fit-content;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-soft);
+    color: var(--accent-dark);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    transition: all 0.2s ease;
+    line-height: 1.3;
   }
 
-  .category-tag:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  /* Project cards: the title link stretches over the whole card, and a puck
+     in the image corner shows where it goes. */
+  .project-card-link {
+    color: inherit;
   }
 
-  /* Glow Effect */
-  .glow-accent {
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
+  .project-card-link::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
   }
 
-  /* Link Hover */
+  @supports selector(:has(*)) {
+    .project-card-link:focus-visible {
+      outline: none;
+    }
+
+    .project-card:has(.project-card-link:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+  }
+
+  .project-card-puck {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--card);
+    background-image: var(--lift-fill);
+    color: var(--foreground);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 2px 8px rgb(27 28 30 / 0.18);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.25s var(--ease-out);
+  }
+
+  .project-card-puck svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    transform: rotate(var(--arrow-rest, 0deg));
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .project-card-puck[data-arrow="external"] {
+    --arrow-rest: 0deg;
+    --arrow-hover: -45deg;
+  }
+
+  .project-card-puck[data-arrow="right"] {
+    --arrow-rest: -45deg;
+    --arrow-hover: 0deg;
+  }
+
+  .project-card:hover .project-card-puck {
+    background-color: var(--foreground);
+    background-image: none;
+    color: var(--card);
+    transform: scale(1.08);
+    transition-duration: 0.3s, 0.3s, 0.4s;
+  }
+
+  .project-card:hover .project-card-puck svg {
+    transform: rotate(var(--arrow-hover, 0deg));
+    transition-duration: 0.4s;
+  }
+
+  /* Text link with an underline that grows on hover */
   .link-hover {
     position: relative;
     color: var(--muted-foreground);
@@ -536,9 +619,10 @@ html {
     bottom: -2px;
     left: 0;
     width: 0;
-    height: 1px;
+    height: 2px;
+    border-radius: 2px;
     background-color: var(--accent);
-    transition: width 0.2s ease;
+    transition: width 0.25s var(--ease-out);
   }
 
   .link-hover:hover {
@@ -549,60 +633,11 @@ html {
     width: 100%;
   }
 
-  /* Fade In Animation */
-  .fade-in {
-    animation: fadeIn 0.6s ease forwards;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Stagger Children */
-  .stagger-children>* {
-    opacity: 0;
-    animation: fadeIn 0.6s ease forwards;
-  }
-
-  .stagger-children>*:nth-child(1) {
-    animation-delay: 0.1s;
-  }
-
-  .stagger-children>*:nth-child(2) {
-    animation-delay: 0.2s;
-  }
-
-  .stagger-children>*:nth-child(3) {
-    animation-delay: 0.3s;
-  }
-
-  .stagger-children>*:nth-child(4) {
-    animation-delay: 0.4s;
-  }
-
-  .stagger-children>*:nth-child(5) {
-    animation-delay: 0.5s;
-  }
-
-  .stagger-children>*:nth-child(6) {
-    animation-delay: 0.6s;
-  }
-
-  /* Scroll Indicator */
   .scroll-indicator {
-    animation: bounce 2s infinite;
+    animation: bounce 2.4s infinite;
   }
 
   @keyframes bounce {
-
     0%,
     20%,
     50%,
@@ -612,69 +647,65 @@ html {
     }
 
     40% {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
     }
 
     60% {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
     }
   }
 
-  /* Horizontal Line Decoration */
-  .line-decoration {
-    position: relative;
-  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-icon,
+    .btn-chip,
+    .btn-primary::before,
+    .btn-secondary::before,
+    .btn-puck svg,
+    .project-card-puck,
+    .project-card-puck svg {
+      transition-property: background-color, color, box-shadow;
+    }
 
-  .line-decoration::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 60px;
-    height: 2px;
-    background-color: var(--accent);
-  }
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-icon:active:not(:disabled),
+    .btn-chip:active,
+    .project-card:hover .project-card-puck {
+      transform: none;
+    }
 
-  /* Number Display */
-  .number-display {
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--muted-foreground);
-    letter-spacing: 0.2em;
+    .btn-label,
+    .btn-meta,
+    .btn-primary:hover .btn-label,
+    .btn-secondary:hover .btn-label,
+    .btn-primary:hover .btn-meta,
+    .btn-secondary:hover .btn-meta {
+      transition: none;
+    }
+
+    .scroll-indicator {
+      animation: none;
+    }
   }
 }
 
 @layer utilities {
-
-  /* Text Balance */
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Accent Color */
   .text-accent {
     color: var(--accent);
   }
 
-  /* Border Accent */
   .border-accent {
     border-color: var(--accent);
   }
 
-  /* Background Accent */
   .bg-accent {
     background-color: var(--accent);
   }
 
-  /* Muted */
   .text-muted {
     color: var(--muted-foreground);
-  }
-
-  /* Transition */
-  .transition-smooth {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
@@ -711,16 +742,18 @@ html {
   max-height: 100%;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--popover);
+  box-shadow: 0 30px 80px -30px rgb(27 28 30 / 0.45);
   color: var(--foreground);
 }
 
 .portfolio-dialog-close {
-  @apply absolute right-4 top-4 z-10 flex h-8 w-8 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-white;
+  @apply absolute right-4 top-4 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-secondary-hover hover:text-foreground;
 }
 
 .portfolio-dialog::backdrop {
-  background: rgb(0 0 0 / 60%);
+  background: var(--scrim);
   backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity 200ms ease;

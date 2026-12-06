@@ -8,7 +8,7 @@ const { locale = "en" } = Astro.props;
 
 <button
     id="scroll-to-top"
-    class="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[100] translate-y-20 opacity-0 transition-all duration-500 pointer-events-none group border border-white/80 bg-black flex items-center justify-center w-12 h-12 cursor-pointer"
+    class="btn-icon fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[100] translate-y-20 opacity-0 pointer-events-none"
     aria-label={siteContent[locale].scrollTop}
 >
     <div class="relative z-10">
@@ -91,31 +91,21 @@ const { locale = "en" } = Astro.props;
 </script>
 
 <style>
+    /* Slides in on its own `translate`, so the .btn-icon hover transform
+       still applies on top. */
     #scroll-to-top {
-        isolation: isolate;
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+        transition:
+            translate 0.5s var(--ease-out),
+            opacity 0.5s var(--ease-out),
+            background-color 0.2s ease,
+            color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.25s var(--ease-out);
     }
 
-    #scroll-to-top::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.12) 0%,
-            rgba(255, 255, 255, 0.06) 100%
-        );
-        z-index: -1;
-        transition: opacity 0.4s ease;
-    }
-
-    #scroll-to-top:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
-    }
-
-    #scroll-to-top:hover::before {
-        opacity: 0.8;
+    @media (prefers-reduced-motion: reduce) {
+        #scroll-to-top {
+            transition-property: opacity, background-color, color, box-shadow;
+        }
     }
 </style>

@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import type { Locale } from "../i18n/content";
 import { siteContent } from "../i18n/content";
+import ArrowPuck from "./ui/ArrowPuck.astro";
 
 interface Props {
     title: string;
@@ -13,23 +14,28 @@ interface Props {
     link?: string;
     locale?: Locale;
     stableImagePlaceholder?: boolean;
+    /** "priority" for the card most likely to be the largest thing on screen,
+        "eager" for the others visible at load. */
+    imageLoading?: "lazy" | "eager" | "priority";
 }
 
-const { title, description, category, image, imageAlt = title, link, locale = "en", stableImagePlaceholder = false } = Astro.props;
+const { title, description, category, image, imageAlt = title, link, locale = "en", stableImagePlaceholder = false, imageLoading = "lazy" } = Astro.props;
 const t = siteContent[locale].cards;
 ---
 
-<article class="project-card content-card group">
+<article class="project-card content-card lift-card group">
     <!-- Image Container -->
     <div class:list={["image-container", !stableImagePlaceholder && "image-skeleton is-loading"]}>
         <Image
             src={image}
             alt={imageAlt}
             widths={[320, 480, 640, 800, 960]}
-            sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 3rem), 420px"
+            sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1199px) calc(50vw - 3.25rem), 420px"
             class="project-image"
+            loading={imageLoading === "lazy" ? "lazy" : "eager"}
+            fetchpriority={imageLoading === "priority" ? "high" : undefined}
         />
-        <div class="image-overlay"></div>
+        <ArrowPuck variant="card" direction={link ? "external" : "right"} />
     </div>
 
     <!-- Content -->
@@ -39,126 +45,50 @@ const t = siteContent[locale].cards;
             {category}
         </div>
 
-        <!-- Title -->
+        <!-- Title: its link covers the whole card -->
         <h3 class="card-title">
-            {title}
-        </h3>
-
-        <!-- Description -->
-        <p class="card-description">
-            {description}
-        </p>
-
-        <!-- Action Link - Styled as Button -->
-        <div class="mt-auto">
             {
                 link ? (
                     <a
                         href={link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn-secondary group w-full py-3 text-xs sm:w-auto sm:py-4 sm:text-sm"
+                        class="project-card-link"
                         aria-label={`${t.viewProject}: ${title}`}
                     >
-                        <span>{t.viewProject}</span>
-                        <svg
-                            class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="square"
-                                stroke-linejoin="miter"
-                                stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                            />
-                        </svg>
+                        {title}
                     </a>
                 ) : (
-                    <a href="#contact" class="btn-secondary group">
-                        <span>{t.learnMore}</span>
-                        <svg
-                            class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="square"
-                                stroke-linejoin="miter"
-                                stroke-width="2"
-                                d="M17 8l4 4m0 0l-4 4m4-4H3"
-                            />
-                        </svg>
+                    <a href="#contact" class="project-card-link" aria-label={`${t.learnMore}: ${title}`}>
+                        {title}
                     </a>
                 )
             }
-        </div>
+        </h3>
+
+        <!-- Description -->
+        <p class="card-description">
+            {description}
+        </p>
     </div>
 </article>
 
 <style>
     .project-card {
-        position: relative;
-        background-color: #000;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        overflow: hidden;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         display: flex;
         flex-direction: column;
         height: 100%;
+        padding: 0.625rem;
         isolation: isolate;
     }
 
-    /* Base Gradient */
-    .project-card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.08) 0%,
-            rgba(255, 255, 255, 0.04) 100%
-        );
-        z-index: -1;
-        transition: opacity 0.4s ease;
-    }
-
-    /* Hover Gradient */
-    .project-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.06) 0%,
-            rgba(255, 255, 255, 0.03) 100%
-        );
-        z-index: -1;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-
-    .project-card:hover {
-        border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .project-card:hover::after {
-        opacity: 1;
-    }
-
-    /* Image Container */
     .image-container {
         position: relative;
         width: 100%;
         aspect-ratio: 16 / 10;
         overflow: hidden;
-        background: linear-gradient(
-            135deg,
-            rgba(0, 0, 0, 0.4) 0%,
-            rgba(0, 0, 0, 0.2) 100%
-        );
+        border-radius: var(--radius-inner);
+        background-color: var(--secondary);
     }
 
     .project-image {
@@ -166,54 +96,32 @@ const t = siteContent[locale].cards;
         height: 100%;
         object-fit: cover;
         object-position: center;
-        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 0.6s var(--ease-out);
     }
 
     .project-card:hover .project-image {
-        transform: scale(1.05);
+        transform: scale(1.04);
     }
 
-    .image-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            to top,
-            rgba(0, 0, 0, 0.6) 0%,
-            rgba(0, 0, 0, 0) 60%
-        );
-        pointer-events: none;
-    }
-
-    /* Card Content */
     .card-content {
-        padding: 1.5rem;
         display: flex;
-        flex-direction: column;
         flex: 1;
+        flex-direction: column;
+        padding: 1.25rem 0.875rem 0.875rem;
     }
 
-    .category-tag {
-        display: inline-block;
-        font-size: 0.65rem;
-        font-weight: 500;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--accent);
-        background: rgba(255, 255, 255, 0.05);
-        padding: 0.35rem 0.75rem;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        width: fit-content;
+    .card-content .category-tag {
         margin-bottom: 1rem;
     }
 
     .card-title {
+        margin-bottom: 0.625rem;
+        color: var(--foreground);
         font-family: var(--font-display);
-        font-weight: 700;
         font-size: 1.5rem;
-        letter-spacing: -0.02em;
-        color: white;
-        margin-bottom: 0.75rem;
-        transition: color 0.3s ease;
+        font-weight: 650;
+        letter-spacing: -0.03em;
+        transition: color 0.25s ease;
     }
 
     .project-card:hover .card-title {
@@ -221,27 +129,19 @@ const t = siteContent[locale].cards;
     }
 
     .card-description {
-        font-size: 0.9rem;
-        line-height: 1.7;
-        color: var(--text-muted);
-        margin-bottom: 1.5rem;
         flex: 1;
+        color: var(--muted-foreground);
+        font-size: 0.9375rem;
+        line-height: 1.65;
     }
 
-    /* Responsive adjustments */
     @media (max-width: 768px) {
-        .card-content {
-            padding: 1.25rem;
-        }
-
         .card-title {
-            font-size: 1.25rem;
+            font-size: 1.3125rem;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .project-card,
-        .project-card::after,
         .project-image,
         .card-title {
             transition: none;

@@ -41,13 +41,13 @@ export const experience: ExperienceItem[] = [
 
 export const education: EducationItem[] = [
   {
-    date: "September 2024 - Present",
+    date: "Sep 2024 - Present",
     degree: "Undergraduate, Computer Science",
     school: "FSGF",
     description: "Coursework in operating systems, programming paradigms, algorithms, and software engineering."
   },
   {
-    date: "September 2023 - June 2024",
+    date: "Sep 2023 - Jun 2024",
     degree: "Baccalaureate in Computer Science",
     school: "Houcine Bouzaiene High School of Gafsa (L.H.B.G)",
     stats: [

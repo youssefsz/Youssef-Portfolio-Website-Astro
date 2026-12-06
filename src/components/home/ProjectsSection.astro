@@ -1,5 +1,7 @@
 ---
+import SectionHeader from "./SectionHeader.astro";
 import ProjectCard from "../ProjectCard.astro";
+import ArrowPuck from "../ui/ArrowPuck.astro";
 import { MAX_HOMEPAGE_PROJECTS } from "../../data/projects";
 import { ProjectCarousel } from "../ui/ProjectCarousel";
 import { getImage } from "astro:assets";
@@ -35,71 +37,48 @@ const carouselProjects = await Promise.all(
 );
 ---
 
-<section class="py-32 relative" id="projects">
-    <!-- Section Background -->
-    <div class="absolute inset-0 grid-bg opacity-30"></div>
-
+<section class="py-24 md:py-32 relative" id="projects">
     <div class="container-main relative z-10">
-        <!-- Section Header - Centered -->
-        <div class="text-center mb-20 flex flex-col items-center">
-            <div>
-                <div class="number-display mb-4">// 01</div>
-            </div>
+        <SectionHeader
+            index="01"
+            top={t.sections.projectsTop}
+            bottom={t.sections.projectsBottom}
+            intro={t.sections.projectsIntro}
+        />
 
-            <h2 class="display-lg mb-6">
-                <span class="block">
-                    <span class="block">{t.sections.projectsTop}</span>{" "}
-                    <span class="text-outline-hover">
-                        <span class="outline-text">{t.sections.projectsBottom}</span>
-                        <span class="filled-text" aria-hidden="true" data-text={t.sections.projectsBottom}></span>
-                    </span>
-                </span>
-            </h2>
-
-            <div>
-                <p class="text-muted text-lg max-w-2xl mx-auto">
-                    {t.sections.projectsIntro}
-                </p>
-            </div>
-        </div>
-
-        <!-- Mobile Carousel - Visible only on small screens -->
-        <div class="block md:hidden mb-8">
+        <!-- Phones: swipeable carousel -->
+        <div class="block sm:hidden mb-8">
             <div>
                 <ProjectCarousel client:visible projects={carouselProjects} locale={locale} />
             </div>
         </div>
 
-        <!-- Projects Grid - Modern Adaptive Layout (Desktop) -->
+        <!-- Tablets and desktops: the shared card grid -->
         <noscript>
-            <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-8">
+            <div class="card-grid mb-8">
                 {displayedProjects.map((project) => (
                     <div class="p-6 border rounded-lg">
                         <h3 class="text-xl font-bold mb-2"><a href={project.link}>{project.title}</a></h3>
                         <p class="mb-4">{project.description}</p>
-                        <span class="text-sm text-gray-500">{project.category}</span>
+                        <span class="text-sm text-muted-foreground">{project.category}</span>
                     </div>
                 ))}
             </div>
         </noscript>
         
-        <div class="hidden md:block">
-            <div class="projects-grid">
+        <div class="hidden sm:block">
+            <div class="card-grid">
                 {
                     displayedProjects.map((project) => (
-                        <div
-                            class="project-card-wrapper"
-                        >
-                            <ProjectCard
-                                title={project.title}
-                                description={project.description}
-                                category={project.category}
-                                image={project.image}
-                                imageAlt={project.imageAlt}
-                                link={project.link}
-                                locale={locale}
-                            />
-                        </div>
+                        <ProjectCard
+                            title={project.title}
+                            description={project.description}
+                            category={project.category}
+                            image={project.image}
+                            imageAlt={project.imageAlt}
+                            link={project.link}
+                            locale={locale}
+                        />
                     ))
                 }
             </div>
@@ -110,25 +89,14 @@ const carouselProjects = await Promise.all(
             hasMoreProjects && (
                 <div class="mt-12 text-center flex justify-center w-full">
                     <div class="w-full sm:w-auto">
-                        <a href={t.projectsPath} class="btn-secondary group w-full py-3 px-4 text-xs sm:w-auto sm:py-4 sm:px-8 sm:text-sm">
-                            <span>
+                        <a href={t.projectsPath} class="btn-secondary w-full sm:w-auto">
+                            <span class="btn-label">
                                 {t.showAll}{" "}
-                                <span class="text-accent">
+                                <span class="btn-meta">
                                     (+{remainingCount} {t.more})
                                 </span>
                             </span>
-                            <svg
-                                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    stroke-linecap="square"
-                                    stroke-width="2"
-                                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                                />
-                            </svg>
+                            <ArrowPuck />
                         </a>
                     </div>
                 </div>
@@ -136,37 +104,3 @@ const carouselProjects = await Promise.all(
         }
     </div>
 </section>
-
-<style>
-    /* 
-     * Projects Grid - Flexbox for better centering with few items
-     * Centers cards when there are 1-2, wraps to multiple rows for more
-     */
-    .projects-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1.5rem;
-    }
-
-    /* Each card has a max-width and grows flexibly */
-    .projects-grid :global(.project-card-wrapper) {
-        flex: 0 1 400px;
-        max-width: 450px;
-        min-width: min(100%, 320px);
-    }
-
-    /* Ensure the card inside fills the wrapper */
-    .projects-grid :global(.project-card-wrapper > article) {
-        height: 100%;
-        width: 100%;
-    }
-
-    /* On mobile, full width */
-    @media (max-width: 640px) {
-        .projects-grid :global(.project-card-wrapper) {
-            flex: 1 1 100%;
-            max-width: 100%;
-        }
-    }
-</style>

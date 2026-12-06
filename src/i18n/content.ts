@@ -25,7 +25,8 @@ export const siteContent = {
     jobSuccess: "100% Job Success",
     upworkProfileLabel: "View Youssef Dhibi's Upwork profile",
     portraitAlt: "Portrait of Youssef Dhibi",
-    location: "Based in Tunisia",
+    location: "Tunisia",
+    localTime: "local time",
     viewWork: "View My Work",
     scroll: "Scroll",
     resume: {
@@ -115,7 +116,8 @@ export const siteContent = {
     jobSuccess: "100 % de réussite",
     upworkProfileLabel: "Voir le profil Upwork de Youssef Dhibi",
     portraitAlt: "Portrait de Youssef Dhibi",
-    location: "Basé en Tunisie",
+    location: "Tunisie",
+    localTime: "heure locale",
     viewWork: "Voir mes projets",
     scroll: "Défiler",
     resume: {

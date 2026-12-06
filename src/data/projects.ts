@@ -29,6 +29,8 @@ import localChatImage from '../assets/projects/local-chat.webp';
 import relayImage from '../assets/projects/relay.webp';
 import theDailyGoodImage from '../assets/projects/the-daily-good.webp';
 
+const site = import.meta.env.SITE;
+
 export const projectCategoryGroups = {
     "Web Platform": "web",
     "Website": "web",
@@ -90,7 +92,7 @@ export const projects: Project[] = [
         category: "Mobile App",
         image: invoxImage,
         imageAlt: "Invox invoice preview and invoice list on two phones.",
-        link: "https://youssef.tn/invox/",
+        link: new URL("/invox/", site).href,
         slug: "invox",
     },
     {
@@ -140,7 +142,7 @@ export const projects: Project[] = [
         category: "Mobile App",
         image: docscannerImage,
         imageAlt: "DocScanner screens showing scanned documents and page thumbnails.",
-        link: "https://youssef.tn/DocScanner/",
+        link: new URL("/DocScanner/", site).href,
         slug: "docscanner",
     },
     {
@@ -150,7 +152,7 @@ export const projects: Project[] = [
         category: "Mobile App",
         image: chartAiImage,
         imageAlt: "Chart AI screens for chart upload and analysis of price levels.",
-        link: "https://youssef.tn/ChartAI/",
+        link: new URL("/ChartAI/", site).href,
         slug: "chart-ai",
     },
     {
@@ -190,7 +192,7 @@ export const projects: Project[] = [
         category: "Mobile App",
         image: quranlakeImage,
         imageAlt: "Quran Lake dashboard and daily prayer schedule on two phones.",
-        link: "https://youssef.tn/quranlake/",
+        link: new URL("/quranlake/", site).href,
         slug: "quran-lake",
     },
     {
@@ -200,7 +202,7 @@ export const projects: Project[] = [
         category: "Mobile App",
         image: humidscanImage,
         imageAlt: "HumidScan home screen and a moisture report with a photo.",
-        link: "https://youssef.tn/HumidScan",
+        link: new URL("/HumidScan", site).href,
         slug: "humidscan",
     },
     {
@@ -210,7 +212,7 @@ export const projects: Project[] = [
         category: "Mobile App",
         image: planGptImage,
         imageAlt: "PlanGPT prompt editor and template library on two phones.",
-        link: "https://youssef.tn/plangpt/",
+        link: new URL("/plangpt/", site).href,
         slug: "plangpt",
     },
     {
@@ -240,7 +242,7 @@ export const projects: Project[] = [
         category: "Web Platform",
         image: uptimeImage,
         imageAlt: "Uptime dashboard showing availability history for monitored services.",
-        link: "https://youssef.tn/uptime",
+        link: new URL("/uptime", site).href,
         slug: "uptime",
     },
     {
@@ -250,7 +252,7 @@ export const projects: Project[] = [
         category: "Web Platform",
         image: githubExtractorImage,
         imageAlt: "GitHub Stats Extractor homepage with a username field.",
-        link: "https://youssef.tn/git-hub-stats-extractor",
+        link: new URL("/git-hub-stats-extractor", site).href,
         slug: "github-stats-extractor",
     },
     {

@@ -1,0 +1,44 @@
+---
+// Shared centred header for the home page sections: index, two-tone title, intro.
+interface Props {
+    index: string;
+    top: string;
+    bottom: string;
+    intro: string;
+    headingId?: string;
+    focusable?: boolean;
+    headingClass?: string;
+}
+
+const { index, top, bottom, intro, headingId, focusable = false, headingClass } = Astro.props;
+---
+
+<div class="section-header">
+    <span class="number-display">{index}</span>
+
+    <h2 id={headingId} tabindex={focusable ? -1 : undefined} class:list={["display-lg title-hover", headingClass]}>
+        <span class="block">{top}</span>{" "}
+        <span class="title-accent">{bottom}</span>
+    </h2>
+
+    <p class="section-header__intro">{intro}</p>
+</div>
+
+<style>
+    .section-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: clamp(3rem, 6vw, 4.5rem);
+        text-align: center;
+    }
+
+    .section-header__intro {
+        max-width: 38rem;
+        color: var(--muted-foreground);
+        font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+        line-height: 1.6;
+        text-wrap: pretty;
+    }
+</style>

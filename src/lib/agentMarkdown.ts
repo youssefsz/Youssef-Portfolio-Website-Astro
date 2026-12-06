@@ -7,6 +7,7 @@ const contact = {
   email: "dhibi.ywsf@gmail.com",
   phone: "+216 27 084 318",
 };
+const site = import.meta.env.SITE;
 
 export function buildHomeMarkdown(locale: Locale) {
   const t = siteContent[locale];
@@ -19,7 +20,7 @@ export function buildHomeMarkdown(locale: Locale) {
   return `---
 title: "${t.title}"
 description: "${t.description}"
-canonical: "https://youssef.tn${t.homePath}"
+canonical: "${new URL(t.homePath, site).href}"
 language: "${locale}"
 author: "Youssef Dhibi"
 ---
@@ -36,7 +37,7 @@ ${t.sections.projectsIntro}
 
 ${projects.map((project) => `### [${project.title}](${project.link})\n\n${project.description}\n\n**${project.category}**`).join("\n\n")}
 
-[${t.showAll}](https://youssef.tn${t.projectsPath})
+[${t.showAll}](${new URL(t.projectsPath, site).href})
 
 ## ${t.sections.skillsBottom}
 
@@ -70,7 +71,7 @@ export function buildProjectsMarkdown(locale: Locale) {
   return `---
 title: "${t.allProjects.title}"
 description: "${t.allProjects.description}"
-canonical: "https://youssef.tn${t.projectsPath}"
+canonical: "${new URL(t.projectsPath, site).href}"
 language: "${locale}"
 author: "Youssef Dhibi"
 ---
@@ -81,7 +82,7 @@ ${t.allProjects.intro}
 
 ${projects.map((project) => `## [${project.title}](${project.link})\n\n${project.description}\n\n**${project.category}**`).join("\n\n")}
 
-[${t.allProjects.back}](https://youssef.tn${t.homePath})
+[${t.allProjects.back}](${new URL(t.homePath, site).href})
 `;
 }
 

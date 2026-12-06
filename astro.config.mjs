@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import { staticLandingPages } from './scripts/static-landing-pages.mjs';
 
-const site = 'https://youssef.tn';
+const site = 'https://new.youssef.tn';
 const groupedStaticPages = staticLandingPages({
   sourceDir: new URL('./public/redicrects/', import.meta.url),
   siteUrl: site,
@@ -29,6 +29,6 @@ export default defineConfig({
     '/services': '/projects',
   },
   image: {
-    domains: ['youssef.tn', 'dhibi.tn'],
+    domains: [new URL(site).hostname, 'dhibi.tn'],
   },
 });

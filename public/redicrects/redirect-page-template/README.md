@@ -32,7 +32,7 @@ const DURATION = 4000;                                 // Countdown in milliseco
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `REDIRECT_URL` | The URL to redirect to | `https://youssef.tn` |
+| `REDIRECT_URL` | The URL to redirect to | `https://new.youssef.tn` |
 | `DURATION` | Countdown duration in milliseconds | `10000` (10 seconds) |
 
 ### Customizable Elements
@@ -77,5 +77,5 @@ MIT License. See the [LICENSE](LICENSE) file for details.
 
 Youssef Dhibi
 
-- Website: [youssef.tn](https://youssef.tn)
+- Website: [new.youssef.tn](https://new.youssef.tn)
 - GitHub: [@youssefsz](https://github.com/youssefsz)

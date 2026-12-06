@@ -1,7 +1,6 @@
 ---
 import type { Locale } from "../i18n/content";
 import { getProjects, siteContent } from "../i18n/content";
-import searchEmptyArt from "../assets/projects/search-empty.webp";
 import Layout from "../layouts/Layout.astro";
 import Footer from "./layout/Footer.astro";
 import Navbar from "./layout/Navbar.astro";
@@ -13,26 +12,27 @@ const t = siteContent[locale];
 const copy = t.allProjects;
 const projects = getProjects(locale);
 const total = projects.length;
+// The widest layout shows three cards in the first row, all on screen at load.
+const FIRST_ROW = 3;
 const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("{count}", String(total));
 ---
 
 <Layout page="projects" locale={locale}>
   <Navbar locale={locale} page="projects" />
   <main class="min-h-screen pb-16 md:pb-24">
-    <header class="relative pt-28 pb-7 md:pt-32 md:pb-8">
-      <div class="catalog-grid-bg absolute inset-0 grid-bg opacity-25 pointer-events-none" aria-hidden="true"></div>
+    <header class="relative pt-32 pb-8 md:pt-40 md:pb-10">
       <div class="container-main relative">
-        <h1 class="display-md mb-3">{copy.heading}</h1>
-        <p class="text-white/65 max-w-xl">{copy.intro}</p>
+        <h1 class="display-lg mb-4">{copy.heading}</h1>
+        <p class="text-muted-foreground text-lg max-w-xl">{copy.intro}</p>
       </div>
     </header>
     <section class="container-main" aria-labelledby="project-catalog-heading">
       <h2 id="project-catalog-heading" class="sr-only">{copy.catalog}</h2>
       <project-catalog class="block">
-        <form role="search" aria-label={copy.catalog} autocomplete="off" hidden>
+        <form role="search" aria-label={copy.catalog} autocomplete="off">
           <div class="catalog-toolbar">
             <label class="catalog-search">
-              <svg class="size-5 shrink-0 text-white/65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <svg class="size-5 shrink-0 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <circle cx="11" cy="11" r="6.5"></circle>
                 <path d="m16 16 4 4"></path>
               </svg>
@@ -51,34 +51,25 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
           </div>
         </form>
         <div class="flex min-h-11 items-center justify-between gap-3 text-sm">
-          <p class="text-white/65 tabular-nums" role="status" data-count-one={copy.count.one} data-count-other={copy.count.other}>{initialCount}</p>
+          <p class="text-muted-foreground tabular-nums" role="status" data-count-one={copy.count.one} data-count-other={copy.count.other}>{initialCount}</p>
           <button class="catalog-clear" type="button" data-clear-filters hidden>{copy.clearFilters}</button>
         </div>
         <div class="catalog-results">
           <div data-live-results>
-            <div class="px-2 pt-5 pb-10 md:pt-8 md:pb-16" data-empty hidden>
-              <div class="flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-7 sm:text-left">
-                <img
-                  src={searchEmptyArt.src}
-                  width={searchEmptyArt.width}
-                  height={searchEmptyArt.height}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="low"
-                  class="h-auto w-36 shrink-0 sm:w-48"
-                />
-                <div class="max-w-xs">
-                  <h3 class="mb-2 text-xl sm:text-2xl">{copy.noResults}</h3>
-                  <p class="mb-4 text-sm leading-relaxed text-white/65 sm:text-base">{copy.noResultsHint}</p>
-                  <button class="catalog-empty-clear" type="button">{copy.clearFilters}</button>
-                </div>
-              </div>
+            <div class="px-2 pt-10 pb-16 text-center md:pt-14 md:pb-20" data-empty hidden>
+              <h3 class="mb-2 text-xl sm:text-2xl">{copy.noResults}</h3>
+              <p class="mx-auto mb-5 max-w-sm text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">{copy.noResultsHint}</p>
+              <button class="catalog-empty-clear" type="button">{copy.clearFilters}</button>
             </div>
-            <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3" role="list">
-              {projects.map((project) => (
+            <ul class="card-grid" role="list">
+              {projects.map((project, index) => (
                 <li class="min-w-0" data-group={project.group} data-search={`${project.title} ${project.description} ${project.category} ${copy.filters[project.group]}`}>
-                  <ProjectCard {...project} locale={locale} stableImagePlaceholder />
+                  <ProjectCard
+                    {...project}
+                    locale={locale}
+                    stableImagePlaceholder
+                    imageLoading={index === 0 ? "priority" : index < FIRST_ROW ? "eager" : "lazy"}
+                  />
                 </li>
               ))}
             </ul>
@@ -96,6 +87,29 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
       .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   }
 
+  // Cards near the top of a new result set, the ones visible after a swap.
+  const CARDS_ON_SCREEN = 4;
+  // The longest a swap waits for their images before going ahead anyway.
+  const IMAGE_WAIT_MS = 300;
+
+  function imagesOf(cards: HTMLElement[]) {
+    return cards.flatMap((card) => Array.from(card.querySelectorAll("img")));
+  }
+
+  // Project images load lazily, so on a phone the cards further down the
+  // list have none yet. Fetching early keeps a filtered card from fading in
+  // with an empty image box that fills in halfway through the fade.
+  function loadImages(cards: HTMLElement[]) {
+    for (const image of imagesOf(cards)) image.loading = "eager";
+  }
+
+  function imagesReady(cards: HTMLElement[]) {
+    loadImages(cards);
+    const decoded = Promise.all(imagesOf(cards).map((image) => image.decode().catch(() => undefined)));
+    const timeout = new Promise((resolve) => window.setTimeout(resolve, IMAGE_WAIT_MS));
+    return Promise.race([decoded, timeout]);
+  }
+
   function fadePreviousResults(results: HTMLElement) {
     const top = results.getBoundingClientRect().top;
     if (top >= window.innerHeight) return;
@@ -109,6 +123,12 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
       item.removeAttribute("data-search");
     });
     snapshot.querySelector("[data-empty]")?.removeAttribute("data-empty");
+    // The copies show images the page has already decoded; painting them
+    // synchronously stops the copy flashing empty for a frame on slow phones.
+    snapshot.querySelectorAll("img").forEach((image) => {
+      image.loading = "eager";
+      image.decoding = "sync";
+    });
 
     const outgoing = document.createElement("div");
     outgoing.dataset.outgoingResults = "";
@@ -140,7 +160,6 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
       const results = this.querySelector<HTMLElement>("[data-live-results]");
       const empty = results?.querySelector<HTMLElement>("[data-empty]");
       const emptyClear = empty?.querySelector("button");
-      const emptyArt = empty?.querySelector("img");
       if (!form || !search || !clear || !count || !results || !empty || !emptyClear) return;
 
       this.listeners = new AbortController();
@@ -152,8 +171,10 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
         text: normalizeSearch(card.dataset.search ?? ""),
       }));
 
-      const updateResults = (animate = true) => {
+      let latestUpdate = 0;
+      const updateResults = async (animate = true) => {
         window.clearTimeout(this.searchTimer);
+        const update = ++latestUpdate;
         const group = new FormData(form).get("category");
         const terms = normalizeSearch(search.value).split(" ");
         const matches = cards.map(({ card, group: cardGroup, text }) => ({
@@ -163,6 +184,12 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
         const changes = matches.filter(({ card, visible }) => card.hidden === visible);
 
         if (changes.length && animate && !reducedMotion.matches) {
+          // The current results stay on screen until the incoming ones have
+          // their images, then the two cross-fade.
+          const incoming = matches.filter(({ visible }) => visible).slice(0, CARDS_ON_SCREEN);
+          await imagesReady(incoming.map(({ card }) => card));
+          // A newer filter or search replaced this one while it waited.
+          if (update !== latestUpdate) return;
           fadePreviousResults(results);
         }
         for (const { card, visible } of changes) card.hidden = !visible;
@@ -180,9 +207,6 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
         this.searchTimer = window.setTimeout(updateResults, 300);
       };
 
-      search.addEventListener("focus", () => {
-        if (emptyArt) emptyArt.loading = "eager";
-      }, { once: true, signal });
       search.addEventListener("input", (event) => {
         if (event.isComposing) {
           window.clearTimeout(this.searchTimer);
@@ -191,6 +215,14 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
         scheduleSearch();
       }, { signal });
       search.addEventListener("compositionend", scheduleSearch, { signal });
+      // A finger lands on a filter about 100ms before the tap completes;
+      // use that time to start fetching the images it will show.
+      form.addEventListener("pointerdown", (event) => {
+        const value = (event.target as Element).closest("label")?.querySelector("input")?.value;
+        if (!value) return;
+        const shown = cards.filter(({ group }) => value === "all" || group === value).slice(0, CARDS_ON_SCREEN);
+        loadImages(shown.map(({ card }) => card));
+      }, { signal });
       form.addEventListener("change", (event) => {
         if (event.target !== search) updateResults();
       }, { signal });
@@ -207,7 +239,6 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
       emptyClear.addEventListener("click", resetFilters, { signal });
 
       updateResults(false);
-      form.hidden = false;
     }
 
     disconnectedCallback() {
@@ -240,16 +271,20 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
     }
   }
 
-  .catalog-grid-bg {
-    mask-image: linear-gradient(#000 55%, transparent);
+  /* The filters need the script. The bar is in the page from the start, so
+     the cards do not jump down when it arrives, and only hides when
+     scripting is off. */
+  @media (scripting: none) {
+    form {
+      display: none;
+    }
   }
 
   .catalog-toolbar {
     display: flex;
     flex-direction: column;
     gap: 0.75rem 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+    padding-bottom: 0.5rem;
   }
 
   .catalog-search {
@@ -257,28 +292,36 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
     align-items: center;
     gap: 0.625rem;
     min-width: 0;
-    padding-inline: 0.75rem;
-    border: 1px solid rgb(255 255 255 / 0.2);
-    background: rgb(255 255 255 / 0.04);
+    padding-inline: 1.125rem;
+    border: 1px solid var(--border-hover);
+    border-radius: 999px;
+    background: var(--input);
+    /* A field sits into the page, the opposite of the raised controls. */
+    box-shadow: inset 0 1px 2px rgb(27 28 30 / 0.07);
     cursor: text;
+    transition: border-color 0.2s ease;
+  }
+
+  .catalog-search:hover {
+    border-color: var(--border-strong);
   }
 
   .catalog-search:focus-within {
     border-color: var(--accent);
-    outline: 2px solid var(--accent-light);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
   .catalog-search input {
     width: 100%;
     min-width: 0;
-    min-height: 2.6875rem;
+    min-height: 3rem;
     outline: none;
-    caret-color: var(--accent-light);
+    caret-color: var(--accent);
   }
 
   .catalog-search input::placeholder {
-    color: rgb(255 255 255 / 0.65);
+    color: var(--muted-foreground);
   }
 
   .catalog-filter {
@@ -290,33 +333,41 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
     display: flex;
     align-items: center;
     min-height: 2.75rem;
-    padding-inline: 0.75rem;
-    border: 1px solid rgb(255 255 255 / 0.18);
-    color: rgb(255 255 255 / 0.78);
-    font-family: var(--font-display);
-    font-size: 0.875rem;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    background-color: var(--card);
+    background-image: var(--lift-fill);
+    color: var(--muted-foreground);
+    box-shadow: var(--lift-control);
+    font-size: 0.9375rem;
     font-weight: 600;
+    transition: color 0.2s ease, box-shadow 0.2s ease, transform var(--press-out);
   }
 
   .catalog-filter:hover span {
-    border-color: rgb(255 255 255 / 0.5);
     color: var(--foreground);
   }
 
   .catalog-filter input:checked + span {
-    border-color: var(--accent);
-    color: var(--accent-light);
-    background: rgb(59 130 246 / 0.1);
+    background-color: var(--primary);
+    background-image: var(--lift-accent-fill);
+    color: var(--primary-foreground);
+    box-shadow: var(--lift-control-accent);
+  }
+
+  .catalog-filter:active span {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--press-in);
   }
 
   .catalog-filter input:focus-visible + span {
-    outline: 2px solid var(--accent-light);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
   .catalog-clear {
     min-height: 2.75rem;
-    color: var(--accent-light);
+    color: var(--accent);
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -324,18 +375,39 @@ const initialCount = (total === 1 ? copy.count.one : copy.count.other).replace("
 
   .catalog-empty-clear {
     min-height: 2.75rem;
-    padding-inline: 0.875rem;
-    border: 1px solid rgb(255 255 255 / 0.24);
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    background-color: var(--card);
+    background-image: var(--lift-fill);
     color: var(--foreground);
+    box-shadow: var(--lift-control);
     cursor: pointer;
-    font-family: var(--font-display);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform var(--press-out);
+  }
+
+  .catalog-empty-clear:active {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--press-in);
   }
 
   .catalog-empty-clear:hover {
-    border-color: var(--accent);
-    color: var(--accent-light);
+    background-color: var(--foreground);
+    background-image: none;
+    color: var(--background);
+    box-shadow: var(--lift-control-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .catalog-filter span {
+      transition-property: color, box-shadow;
+    }
+
+    .catalog-filter:active span,
+    .catalog-empty-clear:active {
+      transform: none;
+    }
   }
 
   @media (min-width: 64rem) {

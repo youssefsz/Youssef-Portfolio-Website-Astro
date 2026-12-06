@@ -18,14 +18,12 @@ const ReviewCard = ({ review, label, onActivate, tabIndex }: {
   return (
     <figure
       className={cn(
-        "group relative h-full w-80 cursor-pointer overflow-hidden rounded-xl border p-6 transition-all duration-300 motion-reduce:transition-none",
-        "bg-white/5 border-white/10 hover:border-blue-500/30 hover:bg-blue-500/5 backdrop-blur-sm"
+        "lift-card group relative h-full w-80 cursor-pointer overflow-hidden rounded-3xl p-6"
       )}
     >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/10 via-blue-400/5 to-transparent -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 motion-reduce:transition-none"></div>
       
       <figcaption className="flex flex-row items-center gap-3">
-        <ImageSkeleton as="span" className="h-10 w-10 shrink-0 rounded-full border border-white/10 bg-gray-800">
+        <ImageSkeleton as="span" className="h-11 w-11 shrink-0 rounded-full bg-muted">
           <img
             className="h-full w-full rounded-full object-cover"
             alt={name}
@@ -41,17 +39,17 @@ const ReviewCard = ({ review, label, onActivate, tabIndex }: {
           />
         </ImageSkeleton>
         <div className="flex flex-col">
-          <span className="text-base font-bold text-white tracking-tight">
+          <span className="text-base font-semibold text-foreground tracking-tight">
             {name}
           </span>
-          <p className="text-xs font-medium text-white/50">{project}</p>
+          <p className="text-xs font-medium text-muted-foreground">{project}</p>
         </div>
       </figcaption>
       <div className="mt-3 flex items-center gap-1">
         {[...Array(5)].map((_, i) => (
             <svg
                 key={i}
-                className={`w-3.5 h-3.5 ${i < Math.floor(rating) ? "text-yellow-500" : "text-gray-600"}`}
+                className={`w-3.5 h-3.5 ${i < Math.floor(rating) ? "text-amber-600" : "text-foreground/20"}`}
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="currentColor"
@@ -61,7 +59,7 @@ const ReviewCard = ({ review, label, onActivate, tabIndex }: {
             </svg>
         ))}
       </div>
-      <blockquote className="mt-4 text-sm leading-relaxed text-gray-300">{text}</blockquote>
+      <blockquote className="mt-4 text-[0.9375rem] leading-relaxed text-foreground/85">{text}</blockquote>
       <TestimonialTrigger tabIndex={tabIndex} label={label} onClick={(event) => onActivate(review, event.currentTarget)} />
     </figure>
   );
@@ -113,7 +111,7 @@ export function TestimonialsMarquee({ testimonials, labels, locale = "en" }: { t
         onBlurCapture={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
       >
         {/* Desktop View - Vertical Marquees */}
-        <div className="testimonial-desktop-viewport relative hidden h-[500px] w-full flex-row items-center justify-center gap-4 overflow-clip md:flex [&_.animate-marquee-vertical]:motion-reduce:[animation-play-state:paused]">
+        <div className="testimonial-desktop-viewport relative hidden h-[500px] w-full flex-row items-center justify-center gap-4 overflow-clip lg:flex [&_.animate-marquee-vertical]:motion-reduce:[animation-play-state:paused]">
           <div ref={scrollAreaRef} className="absolute inset-0 flex items-center justify-center overflow-hidden">
             <div className="flex shrink-0 flex-row items-center gap-4">
               <Marquee pauseOnHover paused={paused} vertical className="[--duration:20s]">
@@ -146,7 +144,7 @@ export function TestimonialsMarquee({ testimonials, labels, locale = "en" }: { t
         </div>
 
         {/* Mobile View - Carousel */}
-        <div className="relative flex w-full min-w-0 max-w-full flex-col items-center justify-center gap-4 py-10 md:hidden">
+        <div className="relative flex w-full min-w-0 max-w-full flex-col items-center justify-center gap-4 py-10 lg:hidden">
           <TestimonialCarousel testimonials={testimonials} locale={locale} triggerLabel={labels.open} onActivate={activate} />
         </div>
       </div>

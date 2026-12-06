@@ -1,6 +1,6 @@
 # Youssef Dhibi portfolio
 
-[youssef.tn](https://youssef.tn) is Youssef Dhibi's bilingual portfolio. It is a statically generated Astro site with English and French pages, a project catalog, client testimonials, structured metadata, and machine-readable versions of the main content.
+[new.youssef.tn](https://new.youssef.tn) is Youssef Dhibi's bilingual portfolio. It is a statically generated Astro site with English and French pages, a project catalog, client testimonials, structured metadata, and machine-readable versions of the main content.
 
 ![Portfolio preview](public/og-img.png)
 

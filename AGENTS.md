@@ -72,5 +72,5 @@ For responsive UI changes, inspect at least one narrow mobile viewport and one d
 
 - Do not deploy, push, change Cloudflare settings, or modify VPS state unless the owner asks for it in the current task.
 - When deployment is requested, commit and push the verified local change first. On the VPS, use `git pull --ff-only` in `~/landing-page`, then run `./deploy.sh`.
-- After deployment, verify the public English and French routes and any changed headers or discovery files through `https://youssef.tn`.
+- After deployment, verify the public English and French routes and any changed headers or discovery files through `https://new.youssef.tn`.
 - Cloudflare should bypass cache for `/robots.txt`. If public content is stale, inspect cache status and purge only the affected URLs instead of clearing the entire zone.

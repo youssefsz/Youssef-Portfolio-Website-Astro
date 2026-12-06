@@ -28,26 +28,26 @@ const { class: className } = Astro.props;
             <!-- Top Corner (Pointing Up) -->
             <path
                 d="M 35 15 L 50 0 L 65 15"
-                class="stroke-white stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
-                stroke-linecap="square"></path>
+                class="stroke-foreground stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
+                stroke-linecap="round"></path>
 
             <!-- Right Corner (Pointing Right) -->
             <path
                 d="M 85 35 L 100 50 L 85 65"
-                class="stroke-white stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
-                stroke-linecap="square"></path>
+                class="stroke-foreground stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
+                stroke-linecap="round"></path>
 
             <!-- Bottom Corner (Pointing Down) -->
             <path
                 d="M 65 85 L 50 100 L 35 85"
-                class="stroke-white stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
-                stroke-linecap="square"></path>
+                class="stroke-foreground stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
+                stroke-linecap="round"></path>
 
             <!-- Left Corner (Pointing Left) -->
             <path
                 d="M 15 65 L 0 50 L 15 35"
-                class="stroke-white stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
-                stroke-linecap="square"></path>
+                class="stroke-foreground stroke-[3] fill-none transition-colors duration-300 group-hover:stroke-accent"
+                stroke-linecap="round"></path>
         </g>
 
         <!-- Text Group - Centered -->
@@ -60,7 +60,7 @@ const { class: className } = Astro.props;
                 font-family="var(--font-display)"
                 font-weight="700"
                 font-size="40"
-                class="fill-transparent stroke-white stroke-[1.5] transition-all duration-500 group-hover:fill-accent group-hover:stroke-accent"
+                class="fill-transparent stroke-foreground stroke-[1.5] transition-all duration-500 group-hover:fill-accent group-hover:stroke-accent"
                 style="letter-spacing: -0.05em;">Y</text
             >
 
@@ -72,7 +72,7 @@ const { class: className } = Astro.props;
                 font-family="var(--font-display)"
                 font-weight="700"
                 font-size="40"
-                class="fill-white transition-all duration-500 group-hover:fill-white/90"
+                class="fill-foreground transition-all duration-500 group-hover:fill-foreground/90"
                 style="letter-spacing: -0.05em;">D</text
             >
         </g>
@@ -82,6 +82,6 @@ const { class: className } = Astro.props;
 <style>
     /* Ensure font loads */
     text {
-        font-family: "Space Grotesk Variable", sans-serif;
+        font-family: var(--font-display);
     }
 </style>

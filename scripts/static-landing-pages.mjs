@@ -1,7 +1,7 @@
 // @ts-check
 
 import { cp, rm } from 'node:fs/promises';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, extname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,17 @@ const IGNORED_SITEMAP_FILES = new Set([
   '404.html',
   '500.html',
 ]);
+
+/**
+ * Return true when a page asks search engines not to index it, so the sitemap
+ * does not submit a URL that Google would then report as excluded.
+ *
+ * @param {string} file
+ */
+function isNoindex(file) {
+  const html = readFileSync(file, 'utf8');
+  return /<meta\b(?=[^>]*\bname=["']?(?:robots|googlebot)["']?)(?=[^>]*\bcontent=["'][^"']*noindex)[^>]*>/i.test(html);
+}
 
 /**
  * Return true when a grouped site contains server-side code or database dumps.
@@ -64,7 +75,8 @@ function collectHtmlUrls(directory, relativeDirectory, siteUrl, urls) {
     const lowerName = entry.name.toLowerCase();
     if (
       !['.html', '.htm'].includes(extname(lowerName)) ||
-      IGNORED_SITEMAP_FILES.has(lowerName)
+      IGNORED_SITEMAP_FILES.has(lowerName) ||
+      isNoindex(entryPath)
     ) {
       continue;
     }
@@ -83,7 +95,7 @@ function collectHtmlUrls(directory, relativeDirectory, siteUrl, urls) {
  *
  * Source: public/redicrects/DocScanner/index.html
  * Output: dist/DocScanner/index.html
- * URL:    https://youssef.tn/DocScanner/
+ * URL:    https://new.youssef.tn/DocScanner/
  *
  * @param {{ sourceDir: URL, siteUrl: string }} options
  */

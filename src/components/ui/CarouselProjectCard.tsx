@@ -1,6 +1,6 @@
 import { ImageSkeleton } from "./ImageSkeleton";
 import React from "react";
-import { cn } from "../../lib/utils"; // Assuming utils exists, otherwise I'll just use template literals or classnames
+import { cn } from "../../lib/utils";
 
 interface ProjectCardProps {
   title: string;
@@ -31,90 +31,57 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <article
       className={cn(
-        "group relative flex h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-none border border-white/10 bg-black transition-all duration-300 hover:border-white/20",
+        "project-card group relative flex h-full w-full min-w-0 max-w-full flex-col overflow-hidden rounded-3xl p-2.5 lift-card",
         className
       )}
     >
-      {/* Background Gradients */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/5 to-white/0 opacity-100 transition-opacity duration-500 group-hover:opacity-0" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white/10 to-white/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
       {/* Image Container */}
-      <ImageSkeleton className="relative aspect-[16/10] w-full overflow-hidden bg-white/5">
+      <ImageSkeleton className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-secondary">
         <img
           src={image}
           srcSet={srcSet}
           sizes={sizes}
           alt={imageAlt}
-          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           width={640}
           height={400}
           loading="lazy"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+        <span className="project-card-puck" data-arrow={link ? "external" : "right"} aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
       </ImageSkeleton>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col p-6">
-        <div className="mb-4 inline-flex w-fit items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.65rem] font-medium uppercase tracking-widest text-accent">
+      <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-5">
+        <div className="category-tag mb-4">
           {category}
         </div>
 
-        <h3 className="mb-3 font-display text-xl font-bold text-white">
-          {title}
-        </h3>
-
-        <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-          {description}
-        </p>
-
-        <div className="mt-auto">
+        <h3 className="mb-2.5 text-[1.3125rem] text-foreground transition-colors duration-200 group-hover:text-accent motion-reduce:transition-none">
           {link ? (
             <a
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 border border-white/10 bg-white/5 px-4 py-3 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-white/10 sm:w-auto"
+              className="project-card-link"
               aria-label={`${labels.view}: ${title}`}
             >
-              <span>{labels.view}</span>
-              <svg
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="square"
-                  strokeLinejoin="miter"
-                  strokeWidth="2"
-                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                />
-              </svg>
+              {title}
             </a>
           ) : (
-            <a
-              href="#contact"
-              className="inline-flex w-full items-center justify-center gap-2 border border-white/10 bg-white/5 px-4 py-3 text-xs font-medium uppercase tracking-wider text-white transition-colors hover:bg-white/10 sm:w-auto"
-            >
-              <span>{labels.more}</span>
-              <svg
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="square"
-                  strokeLinejoin="miter"
-                  strokeWidth="2"
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
+            <a href="#contact" className="project-card-link" aria-label={`${labels.more}: ${title}`}>
+              {title}
             </a>
           )}
-        </div>
+        </h3>
+
+        <p className="line-clamp-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
+          {description}
+        </p>
       </div>
     </article>
   );
